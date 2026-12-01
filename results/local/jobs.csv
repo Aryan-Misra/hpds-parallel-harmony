@@ -1,0 +1,2 @@
+job,host,cpus,gpu,targets
+local,PC,16,NVIDIA,local

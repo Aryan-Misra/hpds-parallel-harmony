@@ -1,0 +1,29 @@
+job,host,exp,machine,impl,yin,size,threads,gpu,v_impl,v_yin,v_frames,v_f0_bit_identical,v_voicing_mismatch,v_f0_max_cents,v_feat_max_abs,v_dtw_same_input_exact,v_path_agreement,v_psola_same_input_exact,v_psola_max_abs,v_serial_ms,a_rpa50,a_voicing_recall,a_voicing_false_alarm,a_align_err_ms,a_cents_before,a_cents_after,song,dtw,tile
+3547712,athena220,verify,athena,omp,fft,20,28,-,omp,fft,3446.0,3446.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,134.9,1.0,1.0,0.0,12.19,14.23,3.0,,,
+3547712,athena220,verify,athena,omp,direct,20,28,-,omp,direct,3446.0,3446.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,250.4,1.0,1.0,0.0,12.19,14.23,3.0,,,
+3547712,athena220,serial,athena,serial,fft,,1,,,,,,,,,,,,,,1.0,1.0,0.0,86.31,14.89,3.79,01,,
+3547712,athena220,serial,athena,serial,direct,,1,,,,,,,,,,,,,,1.0,1.0,0.0,86.31,14.89,3.79,01,,
+3547712,athena220,serial,athena,serial,fft,,1,,,,,,,,,,,,,,1.0,1.0,0.0,13.23,15.74,3.02,02,,
+3547712,athena220,serial,athena,serial,direct,,1,,,,,,,,,,,,,,1.0,1.0,0.0,13.23,15.74,3.02,02,,
+3547712,athena220,serial,athena,serial,fft,,1,,,,,,,,,,,,,,1.0,1.0,0.0,1263.97,15.71,2.69,03,,
+3547712,athena220,serial,athena,serial,direct,,1,,,,,,,,,,,,,,1.0,1.0,0.0,1263.97,15.71,2.69,03,,
+3547712,athena220,serial,athena,serial,fft,,1,,,,,,,,,,,,,,1.0,1.0,0.0,20.28,15.82,3.45,04,,
+3547712,athena220,serial,athena,serial,direct,,1,,,,,,,,,,,,,,1.0,1.0,0.0,20.28,15.82,3.45,04,,
+3547529,athena513,gpuverify,athena,cuda,fft,,,Tesla V100S-PCIE-32GB,cuda,fft,3446.0,2218.0,0.0,0.000956,2.694e-05,1.0,1.0,1.0,0.0,303.2,1.0,1.0,0.0,12.19,14.23,3.0,,naive,32
+3547529,athena513,gpuverify,athena,cuda,fft,,,Tesla V100S-PCIE-32GB,cuda,fft,3446.0,2218.0,0.0,0.000956,2.694e-05,1.0,1.0,1.0,0.0,308.3,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,16
+3547529,athena513,gpuverify,athena,cuda,fft,,,Tesla V100S-PCIE-32GB,cuda,fft,3446.0,2218.0,0.0,0.000956,2.694e-05,1.0,1.0,1.0,0.0,304.5,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,32
+3547529,athena513,gpuverify,athena,cuda,fft,,,Tesla V100S-PCIE-32GB,cuda,fft,3446.0,2218.0,0.0,0.000956,2.694e-05,1.0,1.0,1.0,0.0,303.2,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,64
+3547529,athena513,gpuverify,athena,cuda,direct,,,Tesla V100S-PCIE-32GB,cuda,direct,3446.0,3446.0,0.0,0.0,2.694e-05,1.0,1.0,1.0,0.0,482.8,1.0,1.0,0.0,12.19,14.23,3.0,,naive,32
+3547529,athena513,gpuverify,athena,cuda,direct,,,Tesla V100S-PCIE-32GB,cuda,direct,3446.0,3446.0,0.0,0.0,2.694e-05,1.0,1.0,1.0,0.0,274.8,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,16
+3547529,athena513,gpuverify,athena,cuda,direct,,,Tesla V100S-PCIE-32GB,cuda,direct,3446.0,3446.0,0.0,0.0,2.694e-05,1.0,1.0,1.0,0.0,295.0,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,32
+3547529,athena513,gpuverify,athena,cuda,direct,,,Tesla V100S-PCIE-32GB,cuda,direct,3446.0,3446.0,0.0,0.0,2.694e-05,1.0,1.0,1.0,0.0,296.0,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,64
+3547531,athena532,gpuverify,athena,cuda,fft,,,NVIDIA H100 80GB HBM3,cuda,fft,3446.0,2090.0,0.0,0.001024,2.694e-05,1.0,1.0,1.0,0.0,137.0,1.0,1.0,0.0,12.19,14.23,3.0,,naive,32
+3547531,athena532,gpuverify,athena,cuda,fft,,,NVIDIA H100 80GB HBM3,cuda,fft,3446.0,2090.0,0.0,0.001024,2.694e-05,1.0,1.0,1.0,0.0,136.6,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,16
+3547531,athena532,gpuverify,athena,cuda,fft,,,NVIDIA H100 80GB HBM3,cuda,fft,3446.0,2090.0,0.0,0.001024,2.694e-05,1.0,1.0,1.0,0.0,136.0,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,32
+3547531,athena532,gpuverify,athena,cuda,fft,,,NVIDIA H100 80GB HBM3,cuda,fft,3446.0,2090.0,0.0,0.001024,2.694e-05,1.0,1.0,1.0,0.0,141.2,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,64
+3547531,athena532,gpuverify,athena,cuda,direct,,,NVIDIA H100 80GB HBM3,cuda,direct,3446.0,3446.0,0.0,0.0,2.694e-05,1.0,1.0,1.0,0.0,193.3,1.0,1.0,0.0,12.19,14.23,3.0,,naive,32
+3547531,athena532,gpuverify,athena,cuda,direct,,,NVIDIA H100 80GB HBM3,cuda,direct,3446.0,3446.0,0.0,0.0,2.694e-05,1.0,1.0,1.0,0.0,178.3,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,16
+3547531,athena532,gpuverify,athena,cuda,direct,,,NVIDIA H100 80GB HBM3,cuda,direct,3446.0,3446.0,0.0,0.0,2.694e-05,1.0,1.0,1.0,0.0,179.4,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,32
+3547531,athena532,gpuverify,athena,cuda,direct,,,NVIDIA H100 80GB HBM3,cuda,direct,3446.0,3446.0,0.0,0.0,2.694e-05,1.0,1.0,1.0,0.0,179.5,1.0,1.0,0.0,12.19,14.23,3.0,,tiled,64
+3547514,athena214,smoke,,,,,,-,omp,fft,3446.0,3446.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,132.2,1.0,1.0,0.0,12.19,14.23,3.0,,,
+3547515,athena514,smoke,,,,,,Tesla V100S-PCIE-32GB,cuda,direct,3446.0,3446.0,0.0,0.0,2.694e-05,1.0,1.0,1.0,0.0,540.6,1.0,1.0,0.0,12.19,14.23,3.0,,,

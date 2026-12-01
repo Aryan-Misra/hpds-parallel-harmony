@@ -1,0 +1,1545 @@
+ENV host=athena220 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_cpu job=3547712 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+RUN exp=verify machine=athena impl=omp yin=fft size=20 threads=28
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=11.797 feat=1.132 dtw=1.174 psola=1.459 total=15.564 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=omp yin=fft frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=0.000e+00 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=134.9
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=verify machine=athena impl=omp yin=direct size=20 threads=28
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=16.082 feat=1.017 dtw=1.175 psola=1.244 total=19.518 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=omp yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=0.000e+00 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=250.4
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=serial machine=athena impl=serial yin=fft song=01 threads=1
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=80.019 feat=12.243 dtw=3.405 psola=3.531 total=99.198 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=77.086 feat=12.110 dtw=3.382 psola=3.475 total=96.054 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=78.845 feat=11.993 dtw=3.382 psola=3.504 total=97.724 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=86.31 cents_before=14.89 cents_after=3.79
+RUN exp=serial machine=athena impl=serial yin=direct song=01 threads=1
+INFO impl=serial yin=direct dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=165.544 feat=12.220 dtw=3.384 psola=3.563 total=184.710 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=164.901 feat=11.998 dtw=3.385 psola=3.576 total=183.860 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=165.660 feat=12.336 dtw=3.444 psola=3.576 total=185.017 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=86.31 cents_before=14.89 cents_after=3.79
+RUN exp=omp machine=athena impl=omp yin=fft song=01 threads=1
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=76.875 feat=12.075 dtw=3.225 psola=11.018 total=103.193 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=77.582 feat=12.153 dtw=3.237 psola=11.222 total=104.194 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=75.538 feat=11.853 dtw=3.232 psola=11.063 total=101.687 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=fft song=01 threads=2
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=41.725 feat=6.135 dtw=1.813 psola=5.957 total=55.630 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=39.780 feat=6.303 dtw=1.816 psola=6.325 total=54.224 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=40.507 feat=6.112 dtw=1.801 psola=6.364 total=54.784 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=fft song=01 threads=4
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=25.855 feat=3.422 dtw=1.266 psola=3.392 total=33.936 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=23.185 feat=3.422 dtw=1.263 psola=3.293 total=31.163 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=24.583 feat=3.515 dtw=1.282 psola=3.476 total=32.857 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=fft song=01 threads=7
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=7 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=17.169 feat=2.174 dtw=0.966 psola=2.205 total=22.515 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=15.531 feat=2.312 dtw=0.940 psola=2.338 total=21.120 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=17.165 feat=2.240 dtw=0.960 psola=2.432 total=22.797 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=fft song=01 threads=14
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=14 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=12.319 feat=1.230 dtw=0.862 psola=1.500 total=15.911 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=10.402 feat=1.318 dtw=0.832 psola=1.425 total=13.977 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=10.420 feat=1.270 dtw=0.850 psola=1.551 total=14.091 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=fft song=01 threads=28
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=8.944 feat=0.782 dtw=0.878 psola=1.131 total=11.735 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=7.938 feat=0.888 dtw=0.853 psola=1.167 total=10.847 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=8.394 feat=0.859 dtw=0.902 psola=1.163 total=11.318 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=direct song=01 threads=1
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=169.318 feat=12.019 dtw=3.231 psola=11.673 total=196.241 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=164.537 feat=12.133 dtw=3.227 psola=10.869 total=190.767 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=166.659 feat=11.898 dtw=3.239 psola=10.934 total=192.730 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=direct song=01 threads=2
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=85.002 feat=6.138 dtw=1.807 psola=6.189 total=99.137 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=82.830 feat=6.033 dtw=1.817 psola=5.889 total=96.569 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=84.920 feat=6.061 dtw=1.799 psola=5.980 total=98.760 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=direct song=01 threads=4
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=44.039 feat=3.474 dtw=1.301 psola=3.488 total=52.302 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=42.650 feat=3.524 dtw=1.271 psola=3.456 total=50.901 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=43.345 feat=3.556 dtw=1.255 psola=3.790 total=51.946 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=direct song=01 threads=7
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=7 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=27.181 feat=2.086 dtw=0.954 psola=2.325 total=32.547 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=25.006 feat=2.151 dtw=0.955 psola=2.050 total=30.162 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=25.195 feat=2.133 dtw=0.953 psola=2.269 total=30.551 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=direct song=01 threads=14
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=14 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=14.856 feat=1.254 dtw=0.828 psola=1.550 total=18.488 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=13.323 feat=1.252 dtw=0.855 psola=1.302 total=16.733 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=14.405 feat=1.278 dtw=0.862 psola=1.508 total=18.054 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=athena impl=omp yin=direct song=01 threads=28
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=13.507 feat=0.877 dtw=0.874 psola=1.218 total=16.476 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=11.730 feat=0.799 dtw=0.876 psola=0.945 total=14.350 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=10.620 feat=0.770 dtw=0.882 psola=1.111 total=13.384 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=serial machine=athena impl=serial yin=fft song=02 threads=1
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=304.789 feat=49.269 dtw=56.115 psola=14.440 total=424.614 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=302.875 feat=47.983 dtw=54.218 psola=14.572 total=419.648 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=305.490 feat=47.683 dtw=54.655 psola=14.639 total=422.467 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=13.23 cents_before=15.74 cents_after=3.02
+RUN exp=serial machine=athena impl=serial yin=direct song=02 threads=1
+INFO impl=serial yin=direct dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=657.418 feat=48.378 dtw=55.690 psola=14.200 total=775.687 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=663.835 feat=48.126 dtw=54.359 psola=14.388 total=780.707 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=662.408 feat=48.141 dtw=54.477 psola=14.503 total=779.529 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=13.23 cents_before=15.74 cents_after=3.02
+RUN exp=omp machine=athena impl=omp yin=fft song=02 threads=1
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=316.096 feat=47.178 dtw=51.890 psola=46.213 total=461.377 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=314.361 feat=48.628 dtw=52.609 psola=45.254 total=460.853 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=303.825 feat=47.361 dtw=52.459 psola=46.312 total=449.957 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=fft song=02 threads=2
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=157.271 feat=24.650 dtw=26.477 psola=24.264 total=232.662 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=165.621 feat=25.157 dtw=27.265 psola=23.868 total=241.911 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=161.332 feat=24.421 dtw=27.372 psola=24.952 total=238.077 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=fft song=02 threads=4
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=84.089 feat=13.440 dtw=16.263 psola=13.404 total=127.197 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=97.687 feat=14.645 dtw=16.425 psola=13.437 total=142.194 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=84.521 feat=13.359 dtw=16.807 psola=13.193 total=127.880 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=fft song=02 threads=7
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=7 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=54.250 feat=7.913 dtw=9.930 psola=8.690 total=80.784 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=67.063 feat=9.051 dtw=10.393 psola=8.361 total=94.868 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=65.596 feat=9.118 dtw=9.720 psola=8.510 total=92.946 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=fft song=02 threads=14
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=14 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=30.314 feat=4.271 dtw=6.286 psola=5.704 total=46.576 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=40.717 feat=5.493 dtw=6.834 psola=5.377 total=58.421 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=29.556 feat=4.288 dtw=6.850 psola=5.123 total=45.817 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=fft song=02 threads=28
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=21.406 feat=2.590 dtw=4.700 psola=4.176 total=32.871 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=28.490 feat=3.169 dtw=5.501 psola=4.653 total=41.813 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=19.528 feat=2.513 dtw=5.286 psola=3.728 total=31.056 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=direct song=02 threads=1
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=660.096 feat=47.793 dtw=51.681 psola=46.801 total=806.372 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=647.742 feat=48.291 dtw=52.835 psola=45.498 total=794.367 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=657.727 feat=47.247 dtw=52.886 psola=46.204 total=804.064 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=direct song=02 threads=2
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=336.966 feat=24.292 dtw=26.409 psola=24.615 total=412.283 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=336.214 feat=25.491 dtw=27.669 psola=24.040 total=413.413 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=339.811 feat=24.795 dtw=27.186 psola=24.651 total=416.444 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=direct song=02 threads=4
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=172.755 feat=13.262 dtw=16.145 psola=13.313 total=215.475 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=170.730 feat=14.244 dtw=16.725 psola=13.397 total=215.097 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=171.556 feat=13.401 dtw=17.187 psola=13.365 total=215.510 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=direct song=02 threads=7
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=7 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=103.014 feat=7.910 dtw=9.878 psola=8.670 total=129.472 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=100.727 feat=8.951 dtw=10.752 psola=8.562 total=128.992 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=100.483 feat=8.855 dtw=9.700 psola=8.653 total=127.692 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=direct song=02 threads=14
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=14 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=55.951 feat=4.435 dtw=6.346 psola=5.566 total=72.298 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=53.635 feat=5.464 dtw=7.044 psola=5.259 total=71.402 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=53.795 feat=4.334 dtw=7.199 psola=5.144 total=70.472 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=athena impl=omp yin=direct song=02 threads=28
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=37.063 feat=2.548 dtw=4.839 psola=3.876 total=48.326 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=35.398 feat=3.055 dtw=5.727 psola=3.633 total=47.814 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=36.466 feat=2.439 dtw=5.497 psola=3.645 total=48.048 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=serial machine=athena impl=serial yin=fft song=03 threads=1
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=1224.440 feat=190.234 dtw=901.197 psola=64.315 total=2380.187 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=1285.054 feat=196.338 dtw=903.315 psola=65.337 total=2450.045 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=1222.461 feat=190.352 dtw=901.558 psola=65.413 total=2379.785 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=1263.97 cents_before=15.71 cents_after=2.69
+RUN exp=serial machine=athena impl=serial yin=direct song=03 threads=1
+INFO impl=serial yin=direct dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=2660.669 feat=191.170 dtw=904.226 psola=65.543 total=3821.609 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=2637.806 feat=195.532 dtw=904.626 psola=65.523 total=3803.488 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=2653.485 feat=191.232 dtw=903.708 psola=65.557 total=3813.982 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=1263.97 cents_before=15.71 cents_after=2.69
+RUN exp=omp machine=athena impl=omp yin=fft song=03 threads=1
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=1266.401 feat=194.670 dtw=861.618 psola=198.119 total=2520.808 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=1226.466 feat=192.536 dtw=864.973 psola=196.065 total=2480.040 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=1271.877 feat=192.252 dtw=865.387 psola=197.757 total=2527.273 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=fft song=03 threads=2
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=636.885 feat=96.728 dtw=453.329 psola=103.524 total=1290.466 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=665.839 feat=97.312 dtw=453.749 psola=102.968 total=1319.868 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=636.188 feat=96.610 dtw=451.298 psola=102.746 total=1286.843 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=fft song=03 threads=4
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=382.516 feat=57.476 dtw=280.327 psola=56.325 total=776.645 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=393.078 feat=56.631 dtw=280.883 psola=55.876 total=786.469 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=380.739 feat=49.252 dtw=281.891 psola=55.920 total=767.802 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=fft song=03 threads=7
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=7 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=256.954 feat=37.377 dtw=172.984 psola=38.115 total=505.431 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=270.198 feat=36.896 dtw=174.871 psola=35.981 total=517.946 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=259.990 feat=28.489 dtw=170.075 psola=37.064 total=495.619 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=fft song=03 threads=14
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=14 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=171.106 feat=21.509 dtw=112.980 psola=24.823 total=330.419 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=169.527 feat=21.025 dtw=112.303 psola=23.069 total=325.925 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=169.014 feat=15.310 dtw=138.151 psola=25.160 total=347.635 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=fft song=03 threads=28
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=111.050 feat=14.309 dtw=84.423 psola=20.704 total=230.486 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=96.200 feat=13.103 dtw=78.298 psola=18.141 total=205.742 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=109.758 feat=9.433 dtw=88.964 psola=20.131 total=228.287 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=direct song=03 threads=1
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=2642.099 feat=194.256 dtw=863.027 psola=196.774 total=3896.157 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=2659.441 feat=192.322 dtw=866.222 psola=196.766 total=3914.752 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=2639.678 feat=194.830 dtw=865.881 psola=197.703 total=3898.093 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=direct song=03 threads=2
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=1348.854 feat=97.368 dtw=451.929 psola=103.407 total=2001.558 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=1344.084 feat=96.462 dtw=452.916 psola=102.996 total=1996.459 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=1359.876 feat=96.828 dtw=452.702 psola=103.057 total=2012.464 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=direct song=03 threads=4
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=688.346 feat=56.073 dtw=279.988 psola=57.887 total=1082.294 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=685.196 feat=55.110 dtw=285.655 psola=57.168 total=1083.129 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=685.960 feat=48.996 dtw=283.183 psola=57.361 total=1075.500 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=direct song=03 threads=7
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=7 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=405.338 feat=37.883 dtw=173.773 psola=37.616 total=654.610 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=404.096 feat=36.870 dtw=173.989 psola=36.133 total=651.087 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=405.893 feat=28.321 dtw=174.016 psola=37.795 total=646.025 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=direct song=03 threads=14
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=14 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=221.021 feat=21.888 dtw=113.770 psola=24.924 total=381.604 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=217.359 feat=21.385 dtw=120.921 psola=23.758 total=383.424 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=219.271 feat=14.632 dtw=112.818 psola=24.747 total=371.469 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=athena impl=omp yin=direct song=03 threads=28
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=147.016 feat=14.097 dtw=83.459 psola=19.093 total=263.664 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=144.046 feat=12.882 dtw=84.036 psola=18.463 total=259.428 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=145.481 feat=8.413 dtw=84.229 psola=18.798 total=256.922 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=serial machine=athena impl=serial yin=fft song=04 threads=1
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=2442.715 feat=378.609 dtw=3610.859 psola=135.567 total=6567.750 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=2502.857 feat=386.327 dtw=3606.721 psola=136.226 total=6632.132 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=2453.408 feat=381.884 dtw=3608.809 psola=135.875 total=6579.976 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=20.28 cents_before=15.82 cents_after=3.45
+RUN exp=serial machine=athena impl=serial yin=direct song=04 threads=1
+INFO impl=serial yin=direct dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=5182.799 feat=379.126 dtw=3606.459 psola=139.105 total=9307.489 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=5272.117 feat=384.658 dtw=3605.373 psola=138.615 total=9400.763 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=5319.171 feat=382.829 dtw=3604.935 psola=138.950 total=9445.886 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182260
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=20.28 cents_before=15.82 cents_after=3.45
+RUN exp=omp machine=athena impl=omp yin=fft song=04 threads=1
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=2440.136 feat=379.206 dtw=3491.537 psola=440.397 total=6751.275 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=2465.929 feat=383.453 dtw=3499.355 psola=438.031 total=6786.769 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=2490.951 feat=386.307 dtw=3495.766 psola=440.385 total=6813.410 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omp machine=athena impl=omp yin=fft song=04 threads=2
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=1341.664 feat=201.648 dtw=1826.104 psola=233.769 total=3603.186 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=1316.954 feat=199.798 dtw=1823.605 psola=232.617 total=3572.975 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=1316.413 feat=195.596 dtw=1825.623 psola=233.432 total=3571.065 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omp machine=athena impl=omp yin=fft song=04 threads=4
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=794.353 feat=116.118 dtw=1112.330 psola=131.096 total=2153.897 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=781.510 feat=114.383 dtw=1114.057 psola=129.044 total=2138.995 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=776.860 feat=112.378 dtw=1116.729 psola=131.815 total=2137.782 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omp machine=athena impl=omp yin=fft song=04 threads=7
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=7 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=537.693 feat=74.818 dtw=681.541 psola=86.063 total=1380.115 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=545.957 feat=79.482 dtw=689.755 psola=84.814 total=1400.008 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=513.284 feat=73.395 dtw=688.936 psola=86.047 total=1361.662 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omp machine=athena impl=omp yin=fft song=04 threads=14
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=14 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=328.033 feat=43.889 dtw=436.526 psola=55.208 total=863.657 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=317.116 feat=45.072 dtw=439.363 psola=54.571 total=856.123 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=326.181 feat=44.428 dtw=435.106 psola=53.310 total=859.025 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omp machine=athena impl=omp yin=fft song=04 threads=28
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=216.578 feat=26.930 dtw=304.436 psola=42.116 total=590.060 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=218.745 feat=28.042 dtw=293.267 psola=43.097 total=583.151 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=214.515 feat=27.713 dtw=300.636 psola=42.630 total=585.495 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omp machine=athena impl=omp yin=direct song=04 threads=1
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=5334.070 feat=381.155 dtw=3502.126 psola=442.709 total=9660.061 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=5316.499 feat=379.882 dtw=3501.549 psola=442.409 total=9640.339 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=5314.152 feat=383.478 dtw=3497.675 psola=441.498 total=9636.804 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182260
+RUN exp=omp machine=athena impl=omp yin=direct song=04 threads=2
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=2681.639 feat=198.563 dtw=1822.432 psola=234.751 total=4937.386 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=2681.168 feat=199.551 dtw=1827.521 psola=234.702 total=4942.943 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=2682.950 feat=197.232 dtw=1823.040 psola=234.306 total=4937.529 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182260
+RUN exp=omp machine=athena impl=omp yin=direct song=04 threads=4
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=1366.406 feat=115.364 dtw=1102.560 psola=130.224 total=2714.555 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=1365.749 feat=113.618 dtw=1107.321 psola=128.167 total=2714.856 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=1370.640 feat=108.443 dtw=1115.303 psola=128.709 total=2723.095 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182260
+RUN exp=omp machine=athena impl=omp yin=direct song=04 threads=7
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=7 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=809.626 feat=73.172 dtw=685.512 psola=87.366 total=1655.676 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=805.364 feat=74.006 dtw=693.149 psola=82.959 total=1655.478 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=805.678 feat=75.318 dtw=680.552 psola=85.459 total=1647.006 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182260
+RUN exp=omp machine=athena impl=omp yin=direct song=04 threads=14
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=14 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=441.378 feat=44.522 dtw=433.003 psola=54.444 total=973.347 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=432.875 feat=51.968 dtw=432.971 psola=55.224 total=973.038 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=434.647 feat=43.724 dtw=429.408 psola=53.744 total=961.524 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182260
+RUN exp=omp machine=athena impl=omp yin=direct song=04 threads=28
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=292.414 feat=27.524 dtw=330.534 psola=43.375 total=693.848 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=294.739 feat=28.974 dtw=297.924 psola=42.429 total=664.066 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=297.049 feat=28.250 dtw=299.960 psola=42.585 total=667.844 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182260
+RUN exp=omptile machine=athena impl=omp yin=fft song=04 threads=28 cpu_tile=16
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=16 threads=28 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=215.960 feat=27.317 dtw=384.722 psola=43.396 total=671.396 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=214.450 feat=27.190 dtw=370.581 psola=42.529 total=654.750 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=215.338 feat=26.722 dtw=392.514 psola=43.501 total=678.076 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omptile machine=athena impl=omp yin=fft song=04 threads=28 cpu_tile=32
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=32 threads=28 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=213.815 feat=27.147 dtw=333.654 psola=41.072 total=615.689 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=211.936 feat=27.592 dtw=328.854 psola=42.030 total=610.412 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=209.639 feat=27.860 dtw=329.594 psola=44.365 total=611.458 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omptile machine=athena impl=omp yin=fft song=04 threads=28 cpu_tile=64
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=28 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=219.367 feat=25.878 dtw=298.805 psola=43.241 total=587.291 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=214.445 feat=27.064 dtw=290.852 psola=43.541 total=575.902 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=220.490 feat=28.231 dtw=291.197 psola=43.258 total=583.178 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omptile machine=athena impl=omp yin=fft song=04 threads=28 cpu_tile=128
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=128 threads=28 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=216.884 feat=27.205 dtw=305.355 psola=44.545 total=593.989 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=217.289 feat=27.534 dtw=289.019 psola=42.768 total=576.611 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=219.546 feat=27.805 dtw=298.649 psola=43.402 total=589.402 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omptile machine=athena impl=omp yin=fft song=04 threads=28 cpu_tile=256
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=256 threads=28 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=213.649 feat=27.565 dtw=310.816 psola=45.788 total=597.819 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=216.380 feat=29.405 dtw=317.233 psola=40.440 total=603.459 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=208.483 feat=27.619 dtw=320.449 psola=44.527 total=601.078 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+RUN exp=omptile machine=athena impl=omp yin=fft song=04 threads=28 cpu_tile=512
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=512 threads=28 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=214.908 feat=27.564 dtw=357.569 psola=44.528 total=644.569 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=215.977 feat=27.497 dtw=352.973 psola=42.135 total=638.582 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=216.820 feat=27.875 dtw=357.295 psola=41.882 total=643.872 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46014.152344 path_len=21239 out_rms=0.182264
+CPU DONE
+ENV host=athena214 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=gen_data job=3547513 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+generated 1 songs x 2 takes in data/test (3 files)
+generated 4 songs x 1 takes in data/sizes (8 files)
+generated 12 songs x 8 takes in data/batch (108 files)
+   96 data/batch/manifest.txt
+   24 data/batch/weak_24.txt
+   48 data/batch/weak_48.txt
+   96 data/batch/weak_96.txt
+  264 total
+1.1G	data
+GENDATA DONE
+ENV host=athena513 gcc=10.5.0 mpicxx=/opt/openmpi-4.1.6/bin/mpicxx nvcc=/usr/local/cuda-12.9/bin/nvcc arch=-arch=sm_70 cpus=4 gpu=Tesla V100S-PCIE-32GB
+BUILD OK targets=harmony_cuda job=3547529 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+RUN exp=gpuverify machine=athena impl=cuda yin=fft dtw=naive tile=32
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=1.403 feat=1.286 dtw=7.728 psola=4.078 total=14.495 h2d=1.805 kernel=8.658 d2h=0.850
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2218 voicing_mismatch=0 f0_max_cents=0.000956 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=303.2
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=fft dtw=tiled tile=16
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=1.407 feat=1.311 dtw=1.955 psola=3.173 total=7.847 h2d=1.799 kernel=2.905 d2h=0.831
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2218 voicing_mismatch=0 f0_max_cents=0.000956 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=308.3
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=fft dtw=tiled tile=32
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=1.406 feat=1.313 dtw=1.717 psola=4.057 total=8.493 h2d=1.805 kernel=2.655 d2h=0.842
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2218 voicing_mismatch=0 f0_max_cents=0.000956 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=304.5
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=fft dtw=tiled tile=64
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=1.409 feat=1.295 dtw=1.644 psola=4.051 total=8.399 h2d=1.805 kernel=2.539 d2h=0.834
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2218 voicing_mismatch=0 f0_max_cents=0.000956 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=303.2
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=direct dtw=naive tile=32
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=2.728 feat=1.260 dtw=7.672 psola=3.193 total=14.854 h2d=1.784 kernel=9.937 d2h=0.830
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=482.8
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=direct dtw=tiled tile=16
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=2.688 feat=1.183 dtw=1.918 psola=2.788 total=8.578 h2d=1.733 kernel=4.201 d2h=0.563
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=274.8
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=direct dtw=tiled tile=32
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=2.695 feat=1.177 dtw=1.677 psola=2.269 total=7.818 h2d=1.748 kernel=3.960 d2h=0.557
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=295.0
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=direct dtw=tiled tile=64
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=2.687 feat=1.175 dtw=1.556 psola=2.896 total=8.313 h2d=1.736 kernel=3.842 d2h=0.575
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=296.0
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=naive tile=32 song=01
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=1.096 feat=0.979 dtw=5.441 psola=2.205 total=9.722 h2d=1.430 kernel=6.172 d2h=0.451
+TIME rep=2 yin=1.068 feat=0.953 dtw=5.444 psola=1.923 total=9.389 h2d=1.403 kernel=6.158 d2h=0.439
+TIME rep=3 yin=1.086 feat=0.944 dtw=5.436 psola=1.931 total=9.397 h2d=1.406 kernel=6.151 d2h=0.456
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=16 song=01
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=1.081 feat=0.972 dtw=1.480 psola=2.221 total=5.755 h2d=1.415 kernel=2.214 d2h=0.454
+TIME rep=2 yin=1.069 feat=0.957 dtw=1.461 psola=1.958 total=5.446 h2d=1.400 kernel=2.180 d2h=0.425
+TIME rep=3 yin=1.075 feat=0.953 dtw=1.463 psola=1.923 total=5.414 h2d=1.404 kernel=2.180 d2h=0.439
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=32 song=01
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=1.167 feat=1.095 dtw=1.348 psola=3.258 total=6.868 h2d=1.540 kernel=2.086 d2h=0.764
+TIME rep=2 yin=1.150 feat=1.104 dtw=1.338 psola=2.123 total=5.715 h2d=1.536 kernel=2.043 d2h=0.604
+TIME rep=3 yin=1.140 feat=1.092 dtw=1.336 psola=2.803 total=6.372 h2d=1.521 kernel=2.041 d2h=0.597
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=64 song=01
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=1.124 feat=1.052 dtw=1.245 psola=3.165 total=6.587 h2d=1.459 kernel=1.982 d2h=0.674
+TIME rep=2 yin=1.110 feat=1.043 dtw=1.247 psola=2.706 total=6.107 h2d=1.448 kernel=1.946 d2h=0.485
+TIME rep=3 yin=1.117 feat=1.036 dtw=1.235 psola=2.685 total=6.074 h2d=1.452 kernel=1.951 d2h=0.496
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=naive tile=32 song=01
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=2.181 feat=1.036 dtw=5.869 psola=3.227 total=12.313 h2d=1.456 kernel=7.660 d2h=0.669
+TIME rep=2 yin=2.197 feat=1.042 dtw=5.973 psola=2.730 total=11.942 h2d=1.453 kernel=7.760 d2h=0.488
+TIME rep=3 yin=2.167 feat=1.049 dtw=5.892 psola=1.968 total=11.076 h2d=1.463 kernel=7.655 d2h=0.483
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=16 song=01
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=2.157 feat=1.065 dtw=1.514 psola=3.210 total=7.947 h2d=1.455 kernel=3.281 d2h=0.679
+TIME rep=2 yin=2.167 feat=1.038 dtw=1.502 psola=2.738 total=7.445 h2d=1.453 kernel=3.268 d2h=0.485
+TIME rep=3 yin=2.173 feat=1.025 dtw=1.541 psola=2.756 total=7.496 h2d=1.450 kernel=3.274 d2h=0.510
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=32 song=01
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=2.185 feat=1.068 dtw=1.346 psola=3.224 total=7.823 h2d=1.462 kernel=3.130 d2h=0.679
+TIME rep=2 yin=2.190 feat=1.044 dtw=1.332 psola=2.713 total=7.280 h2d=1.454 kernel=3.116 d2h=0.495
+TIME rep=3 yin=2.177 feat=1.037 dtw=1.331 psola=1.981 total=6.526 h2d=1.452 kernel=3.107 d2h=0.484
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=64 song=01
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=2.174 feat=1.076 dtw=1.250 psola=3.204 total=7.703 h2d=1.463 kernel=3.040 d2h=0.662
+TIME rep=2 yin=2.189 feat=1.036 dtw=1.239 psola=2.722 total=7.187 h2d=1.451 kernel=3.027 d2h=0.510
+TIME rep=3 yin=2.183 feat=1.037 dtw=1.243 psola=1.991 total=6.454 h2d=1.444 kernel=3.026 d2h=0.483
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=naive tile=32 song=02
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=4.088 feat=3.161 dtw=24.095 psola=7.045 total=38.390 h2d=4.642 kernel=27.139 d2h=2.131
+TIME rep=2 yin=4.095 feat=3.022 dtw=24.052 psola=6.232 total=37.401 h2d=4.646 kernel=27.091 d2h=1.386
+TIME rep=3 yin=3.937 feat=3.014 dtw=23.632 psola=6.042 total=36.626 h2d=4.655 kernel=26.446 d2h=1.368
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=16 song=02
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=3.939 feat=3.142 dtw=5.302 psola=7.896 total=20.281 h2d=4.641 kernel=8.186 d2h=2.112
+TIME rep=2 yin=3.947 feat=3.017 dtw=5.280 psola=7.263 total=19.508 h2d=4.629 kernel=8.194 d2h=1.699
+TIME rep=3 yin=3.938 feat=2.992 dtw=5.288 psola=7.589 total=19.808 h2d=4.630 kernel=8.160 d2h=2.036
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=32 song=02
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=3.916 feat=3.114 dtw=4.703 psola=7.967 total=19.702 h2d=4.610 kernel=7.581 d2h=2.142
+TIME rep=2 yin=3.932 feat=3.004 dtw=4.665 psola=6.978 total=18.579 h2d=4.609 kernel=7.567 d2h=1.382
+TIME rep=3 yin=3.949 feat=3.005 dtw=4.674 psola=6.130 total=17.758 h2d=4.624 kernel=7.583 d2h=1.358
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=64 song=02
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=3.929 feat=3.112 dtw=4.442 psola=7.906 total=19.389 h2d=4.627 kernel=7.309 d2h=2.138
+TIME rep=2 yin=3.942 feat=3.016 dtw=4.400 psola=7.032 total=18.391 h2d=4.624 kernel=7.284 d2h=1.381
+TIME rep=3 yin=3.945 feat=2.993 dtw=4.399 psola=7.006 total=18.344 h2d=4.617 kernel=7.290 d2h=1.375
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=naive tile=32 song=02
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=6.923 feat=3.116 dtw=22.126 psola=6.519 total=38.684 h2d=4.607 kernel=28.051 d2h=1.923
+TIME rep=2 yin=6.950 feat=2.979 dtw=22.075 psola=6.569 total=38.576 h2d=4.572 kernel=28.003 d2h=1.342
+TIME rep=3 yin=6.944 feat=2.950 dtw=20.806 psola=6.458 total=37.158 h2d=4.556 kernel=26.720 d2h=1.340
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=16 song=02
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=6.445 feat=3.227 dtw=4.846 psola=8.448 total=22.968 h2d=4.823 kernel=10.192 d2h=2.585
+TIME rep=2 yin=6.511 feat=3.141 dtw=4.848 psola=7.716 total=22.217 h2d=4.822 kernel=10.207 d2h=2.122
+TIME rep=3 yin=6.505 feat=3.156 dtw=4.893 psola=7.854 total=22.408 h2d=4.815 kernel=10.212 d2h=2.262
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=32 song=02
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=6.411 feat=3.118 dtw=4.291 psola=8.035 total=21.855 h2d=4.646 kernel=9.665 d2h=2.113
+TIME rep=2 yin=6.411 feat=2.988 dtw=4.276 psola=7.103 total=20.778 h2d=4.635 kernel=9.620 d2h=1.368
+TIME rep=3 yin=6.428 feat=2.977 dtw=4.271 psola=6.994 total=20.670 h2d=4.618 kernel=9.651 d2h=1.371
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=64 song=02
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=6.404 feat=3.091 dtw=4.030 psola=8.023 total=21.550 h2d=4.626 kernel=9.410 d2h=2.099
+TIME rep=2 yin=6.429 feat=3.001 dtw=4.020 psola=6.910 total=20.360 h2d=4.639 kernel=9.391 d2h=1.354
+TIME rep=3 yin=6.421 feat=3.001 dtw=4.018 psola=6.930 total=20.371 h2d=4.632 kernel=9.385 d2h=1.370
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=naive tile=32 song=03
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=14.399 feat=9.214 dtw=91.678 psola=18.257 total=133.550 h2d=14.676 kernel=103.897 d2h=4.391
+TIME rep=2 yin=14.437 feat=8.956 dtw=85.696 psola=17.582 total=126.673 h2d=14.697 kernel=97.903 d2h=4.433
+TIME rep=3 yin=13.387 feat=8.914 dtw=80.318 psola=18.137 total=120.757 h2d=14.754 kernel=91.454 d2h=4.395
+CHECK voiced_frames=32438 dtw_cost=41276.902344 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=16 song=03
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=13.873 feat=9.723 dtw=19.049 psola=25.661 total=68.308 h2d=14.247 kernel=30.542 d2h=8.180
+TIME rep=2 yin=13.587 feat=9.445 dtw=18.999 psola=22.716 total=64.748 h2d=14.096 kernel=30.228 d2h=7.875
+TIME rep=3 yin=13.557 feat=9.390 dtw=19.193 psola=25.675 total=67.816 h2d=14.984 kernel=30.407 d2h=7.830
+CHECK voiced_frames=32438 dtw_cost=41276.902344 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=32 song=03
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=13.516 feat=9.683 dtw=16.390 psola=23.980 total=63.571 h2d=14.042 kernel=27.513 d2h=7.992
+TIME rep=2 yin=13.617 feat=9.411 dtw=16.313 psola=22.470 total=61.813 h2d=14.039 kernel=27.598 d2h=7.712
+TIME rep=3 yin=13.576 feat=9.400 dtw=16.506 psola=25.677 total=65.161 h2d=14.995 kernel=27.730 d2h=7.735
+CHECK voiced_frames=32438 dtw_cost=41276.902344 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=64 song=03
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=13.550 feat=9.687 dtw=15.847 psola=26.132 total=65.217 h2d=14.979 kernel=26.998 d2h=7.817
+TIME rep=2 yin=13.566 feat=9.402 dtw=15.593 psola=22.521 total=61.084 h2d=14.040 kernel=26.819 d2h=7.758
+TIME rep=3 yin=13.550 feat=9.402 dtw=15.757 psola=25.598 total=64.309 h2d=14.993 kernel=26.957 d2h=7.787
+CHECK voiced_frames=32438 dtw_cost=41276.902344 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=naive tile=32 song=03
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=23.098 feat=9.409 dtw=80.371 psola=20.259 total=133.139 h2d=14.716 kernel=101.127 d2h=5.239
+TIME rep=2 yin=23.103 feat=9.118 dtw=80.319 psola=18.436 total=130.977 h2d=14.744 kernel=101.142 d2h=4.946
+TIME rep=3 yin=23.126 feat=8.954 dtw=80.188 psola=17.998 total=130.267 h2d=14.666 kernel=101.049 d2h=4.372
+CHECK voiced_frames=32438 dtw_cost=41276.902344 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=16 song=03
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=23.035 feat=9.174 dtw=22.366 psola=17.409 total=71.985 h2d=14.364 kernel=39.774 d2h=4.700
+TIME rep=2 yin=24.120 feat=8.979 dtw=18.978 psola=15.607 total=67.685 h2d=13.925 kernel=40.810 d2h=4.508
+TIME rep=3 yin=23.056 feat=9.819 dtw=18.961 psola=14.919 total=66.756 h2d=14.630 kernel=39.911 d2h=4.392
+CHECK voiced_frames=32438 dtw_cost=41276.902344 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=32 song=03
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=23.020 feat=9.183 dtw=16.498 psola=18.056 total=66.758 h2d=14.646 kernel=37.262 d2h=4.339
+TIME rep=2 yin=23.063 feat=8.962 dtw=16.347 psola=14.875 total=63.248 h2d=13.910 kernel=37.087 d2h=4.319
+TIME rep=3 yin=23.157 feat=9.212 dtw=16.369 psola=17.816 total=66.555 h2d=14.876 kernel=37.187 d2h=4.370
+CHECK voiced_frames=32438 dtw_cost=41276.902344 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=64 song=03
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=23.051 feat=9.183 dtw=15.527 psola=15.563 total=63.326 h2d=13.920 kernel=36.335 d2h=4.326
+TIME rep=2 yin=23.092 feat=10.323 dtw=15.594 psola=14.877 total=63.887 h2d=15.217 kernel=36.386 d2h=4.359
+TIME rep=3 yin=23.260 feat=8.973 dtw=15.560 psola=15.408 total=63.202 h2d=13.937 kernel=36.567 d2h=4.342
+CHECK voiced_frames=32438 dtw_cost=41276.902344 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=naive tile=32 song=04
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=24.816 feat=17.524 dtw=173.074 psola=41.119 total=256.533 h2d=29.652 kernel=193.587 d2h=11.804
+TIME rep=2 yin=24.813 feat=17.512 dtw=173.243 psola=39.635 total=255.204 h2d=29.697 kernel=193.724 d2h=11.737
+TIME rep=3 yin=24.800 feat=17.510 dtw=173.179 psola=39.954 total=255.443 h2d=29.662 kernel=193.646 d2h=11.828
+CHECK voiced_frames=66598 dtw_cost=46014.148438 path_len=21239 out_rms=0.182260
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=16 song=04
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=24.847 feat=18.408 dtw=43.724 psola=57.600 total=144.580 h2d=29.572 kernel=64.188 d2h=15.200
+TIME rep=2 yin=24.845 feat=18.463 dtw=43.684 psola=54.947 total=141.940 h2d=29.557 kernel=64.143 d2h=15.210
+TIME rep=3 yin=24.833 feat=18.467 dtw=43.714 psola=55.433 total=142.449 h2d=29.552 kernel=64.172 d2h=15.184
+CHECK voiced_frames=66598 dtw_cost=46014.148438 path_len=21239 out_rms=0.182260
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=32 song=04
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=24.824 feat=17.822 dtw=35.116 psola=43.586 total=121.349 h2d=29.129 kernel=55.661 d2h=10.410
+TIME rep=2 yin=24.802 feat=17.678 dtw=35.094 psola=39.520 total=117.096 h2d=29.213 kernel=55.574 d2h=9.794
+TIME rep=3 yin=24.780 feat=17.565 dtw=35.076 psola=37.496 total=114.917 h2d=29.098 kernel=55.605 d2h=8.821
+CHECK voiced_frames=66598 dtw_cost=46014.148438 path_len=21239 out_rms=0.182260
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=64 song=04
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=24.776 feat=17.482 dtw=32.967 psola=37.211 total=112.438 h2d=29.006 kernel=53.515 d2h=8.450
+TIME rep=2 yin=24.764 feat=17.483 dtw=32.947 psola=35.843 total=111.038 h2d=29.140 kernel=53.474 d2h=8.429
+TIME rep=3 yin=24.777 feat=17.501 dtw=32.969 psola=36.232 total=111.480 h2d=29.063 kernel=53.512 d2h=8.444
+CHECK voiced_frames=66598 dtw_cost=46014.148438 path_len=21239 out_rms=0.182260
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=naive tile=32 song=04
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=44.577 feat=17.676 dtw=175.094 psola=37.938 total=275.285 h2d=29.116 kernel=215.457 d2h=8.529
+TIME rep=2 yin=44.657 feat=17.530 dtw=176.130 psola=36.073 total=274.391 h2d=29.257 kernel=216.505 d2h=8.545
+TIME rep=3 yin=44.414 feat=17.565 dtw=181.372 psola=37.192 total=280.544 h2d=29.205 kernel=220.818 d2h=8.623
+CHECK voiced_frames=66598 dtw_cost=46014.148438 path_len=21239 out_rms=0.182260
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=16 song=04
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=44.668 feat=18.792 dtw=46.092 psola=57.818 total=167.370 h2d=29.557 kernel=86.483 d2h=15.216
+TIME rep=2 yin=44.829 feat=18.521 dtw=47.805 psola=54.834 total=165.991 h2d=29.649 kernel=86.254 d2h=15.214
+TIME rep=3 yin=44.767 feat=18.702 dtw=45.431 psola=55.336 total=164.237 h2d=29.634 kernel=85.881 d2h=15.272
+CHECK voiced_frames=66598 dtw_cost=46014.148438 path_len=21239 out_rms=0.182260
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=32 song=04
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=45.640 feat=17.927 dtw=36.300 psola=41.099 total=140.967 h2d=29.233 kernel=77.665 d2h=9.433
+TIME rep=2 yin=45.219 feat=17.664 dtw=36.877 psola=36.516 total=136.277 h2d=29.204 kernel=77.866 d2h=8.649
+TIME rep=3 yin=44.993 feat=17.540 dtw=37.124 psola=36.100 total=135.758 h2d=29.108 kernel=77.945 d2h=8.455
+CHECK voiced_frames=66598 dtw_cost=46014.148438 path_len=21239 out_rms=0.182260
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=64 song=04
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=44.617 feat=17.711 dtw=34.790 psola=37.872 total=134.992 h2d=29.128 kernel=75.194 d2h=8.547
+TIME rep=2 yin=45.365 feat=17.533 dtw=34.781 psola=35.903 total=133.582 h2d=29.108 kernel=75.906 d2h=8.553
+TIME rep=3 yin=46.259 feat=17.517 dtw=33.820 psola=36.223 total=133.821 h2d=29.128 kernel=75.863 d2h=8.489
+CHECK voiced_frames=66598 dtw_cost=46014.148438 path_len=21239 out_rms=0.182260
+GPU DONE
+ENV host=athena532 gcc=10.5.0 mpicxx=/opt/openmpi-4.1.6/bin/mpicxx nvcc=/usr/local/cuda-13.2/bin/nvcc arch=-arch=sm_90 cpus=4 gpu=NVIDIA H100 80GB HBM3
+BUILD OK targets=harmony_cuda job=3547531 nodes=1
+CPUINFO CPU(s): 64
+CPUINFO Model name: Intel(R) Xeon(R) Platinum 8462Y+
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 32
+CPUINFO Socket(s): 2
+CPUINFO CPU(s) scaling MHz: 99%
+RUN exp=gpuverify machine=athena impl=cuda yin=fft dtw=naive tile=32
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=0.658 feat=0.712 dtw=5.540 psola=1.604 total=8.515 h2d=0.967 kernel=5.933 d2h=0.428
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2090 voicing_mismatch=0 f0_max_cents=0.001024 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=137.0
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=fft dtw=tiled tile=16
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=0.644 feat=0.691 dtw=1.437 psola=1.786 total=4.558 h2d=0.924 kernel=1.829 d2h=0.410
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2090 voicing_mismatch=0 f0_max_cents=0.001024 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=136.6
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=fft dtw=tiled tile=32
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=0.641 feat=0.703 dtw=1.190 psola=2.288 total=4.822 h2d=0.923 kernel=1.581 d2h=0.389
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2090 voicing_mismatch=0 f0_max_cents=0.001024 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=136.0
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=fft dtw=tiled tile=64
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=0.647 feat=0.701 dtw=1.072 psola=2.288 total=4.709 h2d=0.928 kernel=1.463 d2h=0.389
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2090 voicing_mismatch=0 f0_max_cents=0.001024 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=141.2
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=direct dtw=naive tile=32
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=1.032 feat=0.683 dtw=5.283 psola=2.301 total=9.299 h2d=0.920 kernel=6.063 d2h=0.381
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=193.3
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=direct dtw=tiled tile=16
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=1.062 feat=0.767 dtw=1.429 psola=2.391 total=5.650 h2d=1.025 kernel=2.207 d2h=0.415
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=178.3
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=direct dtw=tiled tile=32
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=1.040 feat=0.690 dtw=1.198 psola=1.794 total=4.722 h2d=0.928 kernel=1.980 d2h=0.404
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=179.4
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=athena impl=cuda yin=direct dtw=tiled tile=64
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=1.039 feat=0.692 dtw=1.071 psola=2.306 total=5.109 h2d=0.927 kernel=1.847 d2h=0.390
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=179.5
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=naive tile=32 song=01
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=0.517 feat=0.591 dtw=4.057 psola=1.778 total=6.943 h2d=0.774 kernel=4.350 d2h=0.326
+TIME rep=2 yin=0.510 feat=0.549 dtw=4.051 psola=1.204 total=6.315 h2d=0.728 kernel=4.346 d2h=0.341
+TIME rep=3 yin=0.504 feat=0.532 dtw=4.042 psola=1.711 total=6.790 h2d=0.705 kernel=4.341 d2h=0.409
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=16 song=01
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=0.525 feat=0.581 dtw=1.090 psola=1.802 total=3.998 h2d=0.766 kernel=1.392 d2h=0.324
+TIME rep=2 yin=0.506 feat=0.539 dtw=1.100 psola=1.732 total=3.876 h2d=0.716 kernel=1.386 d2h=0.327
+TIME rep=3 yin=0.511 feat=0.537 dtw=1.096 psola=1.238 total=3.381 h2d=0.718 kernel=1.385 d2h=0.346
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=32 song=01
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=0.525 feat=0.576 dtw=0.921 psola=1.785 total=3.807 h2d=0.762 kernel=1.221 d2h=0.332
+TIME rep=2 yin=0.506 feat=0.543 dtw=0.921 psola=1.625 total=3.595 h2d=0.721 kernel=1.216 d2h=0.323
+TIME rep=3 yin=0.508 feat=0.535 dtw=0.922 psola=1.279 total=3.244 h2d=0.715 kernel=1.214 d2h=0.340
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=64 song=01
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=0.517 feat=0.586 dtw=0.837 psola=1.773 total=3.713 h2d=0.768 kernel=1.134 d2h=0.322
+TIME rep=2 yin=0.518 feat=0.549 dtw=0.833 psola=1.647 total=3.547 h2d=0.724 kernel=1.130 d2h=0.334
+TIME rep=3 yin=0.504 feat=0.535 dtw=0.836 psola=1.296 total=3.171 h2d=0.716 kernel=1.127 d2h=0.421
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=naive tile=32 song=01
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=0.859 feat=0.582 dtw=4.029 psola=1.779 total=7.249 h2d=0.768 kernel=4.664 d2h=0.318
+TIME rep=2 yin=0.845 feat=0.539 dtw=3.990 psola=1.794 total=7.168 h2d=0.716 kernel=4.620 d2h=0.402
+TIME rep=3 yin=0.839 feat=0.535 dtw=3.997 psola=1.632 total=7.004 h2d=0.703 kernel=4.628 d2h=0.314
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=16 song=01
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=0.876 feat=0.589 dtw=1.071 psola=1.771 total=4.308 h2d=0.790 kernel=1.707 d2h=0.321
+TIME rep=2 yin=0.844 feat=0.546 dtw=1.069 psola=1.723 total=4.182 h2d=0.722 kernel=1.701 d2h=0.406
+TIME rep=3 yin=0.843 feat=0.543 dtw=1.066 psola=1.712 total=4.164 h2d=0.712 kernel=1.695 d2h=0.406
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=32 song=01
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=0.862 feat=0.591 dtw=0.916 psola=1.780 total=4.150 h2d=0.766 kernel=1.551 d2h=0.321
+TIME rep=2 yin=0.849 feat=0.542 dtw=0.915 psola=1.633 total=3.939 h2d=0.719 kernel=1.545 d2h=0.322
+TIME rep=3 yin=0.843 feat=0.547 dtw=0.909 psola=1.209 total=3.508 h2d=0.713 kernel=1.538 d2h=0.340
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=64 song=01
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_01/take_01.wav
+TIME rep=1 yin=0.858 feat=0.586 dtw=0.837 psola=1.770 total=4.052 h2d=0.768 kernel=1.459 d2h=0.330
+TIME rep=2 yin=0.841 feat=0.540 dtw=0.824 psola=1.299 total=3.504 h2d=0.720 kernel=1.454 d2h=0.423
+TIME rep=3 yin=0.837 feat=0.532 dtw=0.822 psola=1.700 total=3.892 h2d=0.709 kernel=1.451 d2h=0.401
+CHECK voiced_frames=1922 dtw_cost=1406.042603 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=naive tile=32 song=02
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=1.822 feat=1.778 dtw=17.434 psola=4.358 total=25.392 h2d=2.513 kernel=18.705 d2h=0.960
+TIME rep=2 yin=1.806 feat=1.510 dtw=17.479 psola=4.243 total=25.037 h2d=2.281 kernel=18.757 d2h=0.969
+TIME rep=3 yin=1.800 feat=1.491 dtw=17.459 psola=4.483 total=25.233 h2d=2.258 kernel=18.734 d2h=1.341
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=16 song=02
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=1.829 feat=1.728 dtw=3.938 psola=4.313 total=11.808 h2d=2.505 kernel=5.217 d2h=0.905
+TIME rep=2 yin=1.809 feat=1.508 dtw=3.944 psola=3.720 total=10.980 h2d=2.298 kernel=5.219 d2h=0.931
+TIME rep=3 yin=1.804 feat=1.503 dtw=3.934 psola=4.003 total=11.244 h2d=2.298 kernel=5.211 d2h=1.305
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=32 song=02
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=1.815 feat=1.756 dtw=3.399 psola=4.312 total=11.281 h2d=2.510 kernel=4.677 d2h=0.908
+TIME rep=2 yin=1.807 feat=1.505 dtw=3.392 psola=4.125 total=10.830 h2d=2.288 kernel=4.673 d2h=0.940
+TIME rep=3 yin=1.801 feat=1.498 dtw=3.393 psola=4.470 total=11.162 h2d=2.274 kernel=4.669 d2h=1.284
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=64 song=02
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=1.826 feat=1.736 dtw=3.096 psola=4.330 total=10.988 h2d=2.510 kernel=4.368 d2h=0.903
+TIME rep=2 yin=1.804 feat=1.504 dtw=3.091 psola=4.497 total=10.897 h2d=2.296 kernel=4.368 d2h=1.251
+TIME rep=3 yin=1.800 feat=1.494 dtw=3.089 psola=4.125 total=10.510 h2d=2.291 kernel=4.364 d2h=0.931
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=naive tile=32 song=02
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=2.637 feat=1.754 dtw=16.568 psola=3.800 total=24.759 h2d=2.490 kernel=18.664 d2h=0.936
+TIME rep=2 yin=2.620 feat=1.513 dtw=16.590 psola=4.410 total=25.134 h2d=2.268 kernel=18.680 d2h=1.273
+TIME rep=3 yin=2.619 feat=1.495 dtw=16.579 psola=4.191 total=24.885 h2d=2.263 kernel=18.674 d2h=0.937
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=16 song=02
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=2.635 feat=1.747 dtw=4.011 psola=4.286 total=12.678 h2d=2.503 kernel=6.098 d2h=0.911
+TIME rep=2 yin=2.623 feat=1.491 dtw=4.002 psola=4.136 total=12.252 h2d=2.288 kernel=6.096 d2h=0.899
+TIME rep=3 yin=2.612 feat=1.502 dtw=3.994 psola=4.098 total=12.206 h2d=2.273 kernel=6.097 d2h=0.937
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=32 song=02
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=2.630 feat=1.755 dtw=3.389 psola=3.781 total=11.555 h2d=2.493 kernel=5.474 d2h=0.941
+TIME rep=2 yin=2.624 feat=1.511 dtw=3.388 psola=4.156 total=11.679 h2d=2.287 kernel=5.482 d2h=0.946
+TIME rep=3 yin=2.628 feat=1.496 dtw=3.377 psola=4.211 total=11.712 h2d=2.277 kernel=5.475 d2h=0.953
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=64 song=02
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_02/take_01.wav
+TIME rep=1 yin=2.644 feat=1.752 dtw=3.110 psola=4.266 total=11.773 h2d=2.500 kernel=5.200 d2h=0.883
+TIME rep=2 yin=2.629 feat=1.491 dtw=3.110 psola=4.145 total=11.376 h2d=2.280 kernel=5.203 d2h=0.902
+TIME rep=3 yin=2.617 feat=1.498 dtw=3.105 psola=4.126 total=11.346 h2d=2.285 kernel=5.199 d2h=0.937
+CHECK voiced_frames=8178 dtw_cost=9161.043945 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=naive tile=32 song=03
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=7.485 feat=7.216 dtw=70.205 psola=14.476 total=99.382 h2d=11.348 kernel=75.202 d2h=2.997
+TIME rep=2 yin=7.214 feat=6.910 dtw=70.117 psola=13.545 total=97.785 h2d=10.925 kernel=75.151 d2h=3.030
+TIME rep=3 yin=7.197 feat=6.936 dtw=70.157 psola=13.955 total=98.247 h2d=10.899 kernel=75.193 d2h=3.012
+CHECK voiced_frames=32438 dtw_cost=41276.906250 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=16 song=03
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=7.461 feat=7.118 dtw=17.883 psola=14.065 total=46.527 h2d=10.884 kernel=22.898 d2h=2.915
+TIME rep=2 yin=7.083 feat=6.851 dtw=17.828 psola=13.055 total=44.817 h2d=10.368 kernel=22.861 d2h=2.931
+TIME rep=3 yin=7.006 feat=6.901 dtw=17.840 psola=13.501 total=45.249 h2d=10.269 kernel=22.885 d2h=2.903
+CHECK voiced_frames=32438 dtw_cost=41276.906250 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=32 song=03
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=7.449 feat=7.206 dtw=15.035 psola=14.547 total=44.237 h2d=11.294 kernel=20.040 d2h=3.056
+TIME rep=2 yin=7.281 feat=6.926 dtw=15.011 psola=13.573 total=42.791 h2d=11.018 kernel=20.054 d2h=3.045
+TIME rep=3 yin=7.195 feat=6.899 dtw=15.001 psola=14.036 total=43.131 h2d=10.890 kernel=20.033 d2h=3.059
+CHECK voiced_frames=32438 dtw_cost=41276.906250 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=64 song=03
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=7.462 feat=7.055 dtw=13.883 psola=13.953 total=42.354 h2d=10.831 kernel=18.869 d2h=2.867
+TIME rep=2 yin=7.115 feat=6.795 dtw=13.811 psola=12.897 total=40.618 h2d=10.342 kernel=18.850 d2h=2.871
+TIME rep=3 yin=6.994 feat=6.813 dtw=13.817 psola=13.363 total=40.988 h2d=10.186 kernel=18.874 d2h=2.859
+CHECK voiced_frames=32438 dtw_cost=41276.906250 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=naive tile=32 song=03
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=10.539 feat=7.265 dtw=73.526 psola=13.806 total=105.136 h2d=10.889 kernel=81.622 d2h=2.895
+TIME rep=2 yin=10.106 feat=6.862 dtw=73.418 psola=12.957 total=103.344 h2d=10.295 kernel=81.513 d2h=2.872
+TIME rep=3 yin=10.083 feat=6.773 dtw=73.619 psola=13.371 total=103.846 h2d=10.243 kernel=81.723 d2h=2.852
+CHECK voiced_frames=32438 dtw_cost=41276.906250 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=16 song=03
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=10.492 feat=7.127 dtw=17.693 psola=14.156 total=49.468 h2d=10.949 kernel=25.793 d2h=2.949
+TIME rep=2 yin=10.265 feat=6.860 dtw=17.705 psola=13.158 total=47.988 h2d=10.597 kernel=25.773 d2h=2.975
+TIME rep=3 yin=10.158 feat=6.825 dtw=17.663 psola=13.592 total=48.238 h2d=10.419 kernel=25.763 d2h=2.958
+CHECK voiced_frames=32438 dtw_cost=41276.906250 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=32 song=03
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=10.540 feat=7.190 dtw=15.187 psola=14.165 total=47.083 h2d=10.951 kernel=23.302 d2h=2.941
+TIME rep=2 yin=10.210 feat=6.884 dtw=15.204 psola=13.102 total=45.400 h2d=10.452 kernel=23.307 d2h=2.940
+TIME rep=3 yin=10.125 feat=6.897 dtw=15.137 psola=13.582 total=45.741 h2d=10.390 kernel=23.247 d2h=2.920
+CHECK voiced_frames=32438 dtw_cost=41276.906250 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=64 song=03
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_03/take_01.wav
+TIME rep=1 yin=10.525 feat=7.311 dtw=13.774 psola=14.561 total=46.171 h2d=11.394 kernel=21.878 d2h=3.041
+TIME rep=2 yin=10.377 feat=6.982 dtw=13.798 psola=13.650 total=44.807 h2d=11.127 kernel=21.881 d2h=3.090
+TIME rep=3 yin=10.331 feat=6.930 dtw=13.773 psola=14.154 total=45.188 h2d=11.080 kernel=21.882 d2h=3.016
+CHECK voiced_frames=32438 dtw_cost=41276.906250 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=naive tile=32 song=04
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=15.536 feat=15.741 dtw=151.390 psola=34.179 total=216.846 h2d=26.889 kernel=161.168 d2h=5.629
+TIME rep=2 yin=15.438 feat=15.663 dtw=151.526 psola=32.192 total=214.820 h2d=26.567 kernel=161.319 d2h=5.577
+TIME rep=3 yin=15.328 feat=15.620 dtw=151.388 psola=32.507 total=214.843 h2d=26.343 kernel=161.161 d2h=5.624
+CHECK voiced_frames=66598 dtw_cost=46014.167969 path_len=21239 out_rms=0.182264
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=16 song=04
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=15.511 feat=15.608 dtw=37.393 psola=34.157 total=102.669 h2d=26.635 kernel=47.179 d2h=5.708
+TIME rep=2 yin=15.381 feat=15.396 dtw=37.398 psola=32.362 total=100.538 h2d=26.232 kernel=47.144 d2h=5.797
+TIME rep=3 yin=15.338 feat=15.301 dtw=37.465 psola=32.577 total=100.682 h2d=26.037 kernel=47.253 d2h=5.691
+CHECK voiced_frames=66598 dtw_cost=46014.167969 path_len=21239 out_rms=0.182264
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=32 song=04
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=15.522 feat=15.891 dtw=31.033 psola=34.155 total=96.601 h2d=26.937 kernel=40.821 d2h=5.718
+TIME rep=2 yin=15.389 feat=15.718 dtw=31.021 psola=32.346 total=94.474 h2d=26.576 kernel=40.807 d2h=5.753
+TIME rep=3 yin=15.297 feat=15.688 dtw=31.042 psola=32.499 total=94.526 h2d=26.433 kernel=40.804 d2h=5.606
+CHECK voiced_frames=66598 dtw_cost=46014.167969 path_len=21239 out_rms=0.182264
+RUN exp=gpu machine=athena impl=cuda yin=fft dtw=tiled tile=64 song=04
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=15.536 feat=15.826 dtw=28.115 psola=34.255 total=93.733 h2d=26.951 kernel=37.880 d2h=5.715
+TIME rep=2 yin=15.401 feat=15.666 dtw=28.133 psola=32.344 total=91.544 h2d=26.586 kernel=37.893 d2h=5.695
+TIME rep=3 yin=15.305 feat=15.628 dtw=28.114 psola=32.568 total=91.616 h2d=26.407 kernel=37.878 d2h=5.631
+CHECK voiced_frames=66598 dtw_cost=46014.167969 path_len=21239 out_rms=0.182264
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=naive tile=32 song=04
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=21.884 feat=15.902 dtw=143.859 psola=34.506 total=216.152 h2d=27.041 kernel=159.952 d2h=5.681
+TIME rep=2 yin=21.728 feat=15.709 dtw=143.797 psola=32.423 total=213.658 h2d=26.626 kernel=159.892 d2h=5.636
+TIME rep=3 yin=21.663 feat=15.647 dtw=143.899 psola=33.686 total=214.895 h2d=26.647 kernel=159.924 d2h=5.648
+CHECK voiced_frames=66598 dtw_cost=46014.167969 path_len=21239 out_rms=0.182260
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=16 song=04
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=21.909 feat=15.775 dtw=36.830 psola=34.223 total=108.738 h2d=26.738 kernel=52.943 d2h=5.708
+TIME rep=2 yin=21.722 feat=15.497 dtw=36.922 psola=32.563 total=106.705 h2d=26.366 kernel=53.012 d2h=5.733
+TIME rep=3 yin=21.636 feat=15.394 dtw=36.819 psola=32.623 total=106.472 h2d=26.138 kernel=52.936 d2h=5.691
+CHECK voiced_frames=66598 dtw_cost=46014.167969 path_len=21239 out_rms=0.182260
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=32 song=04
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=21.871 feat=15.920 dtw=31.008 psola=34.257 total=103.056 h2d=26.812 kernel=47.138 d2h=5.705
+TIME rep=2 yin=21.718 feat=15.615 dtw=30.946 psola=32.447 total=100.727 h2d=26.482 kernel=47.036 d2h=5.630
+TIME rep=3 yin=21.666 feat=15.575 dtw=31.015 psola=32.622 total=100.878 h2d=26.333 kernel=47.145 d2h=5.657
+CHECK voiced_frames=66598 dtw_cost=46014.167969 path_len=21239 out_rms=0.182260
+RUN exp=gpu machine=athena impl=cuda yin=direct dtw=tiled tile=64 song=04
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA H100 80GB HBM3" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=/lustre/home/misraa3/HPDS_Harmony/data/sizes/song_04/take_01.wav
+TIME rep=1 yin=21.866 feat=15.966 dtw=28.138 psola=34.187 total=100.157 h2d=26.890 kernel=44.235 d2h=5.659
+TIME rep=2 yin=21.738 feat=15.627 dtw=28.122 psola=32.465 total=97.953 h2d=26.555 kernel=44.229 d2h=5.649
+TIME rep=3 yin=21.702 feat=15.682 dtw=28.205 psola=32.552 total=98.141 h2d=26.431 kernel=44.324 d2h=5.606
+CHECK voiced_frames=66598 dtw_cost=46014.167969 path_len=21239 out_rms=0.182260
+GPU DONE
+ENV host=athena307 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547646 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 9534 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 1 --map-by ppr:1:node:PE=28 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 1 --map-by ppr:1:node:PE=28 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=1 ranks_per_node=1 threads=28 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=1 nodes=1 backend=omp threads=28 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=85.7587 busy_max_s=85.7587 busy_mean_s=85.7587 imbalance=1.0000 yin_s=3.540 feat_s=0.428 dtw_s=3.830 psola_s=1.313 io_s=76.561 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=17.3228 busy_max_s=17.3228 busy_mean_s=17.3228 imbalance=1.0000 yin_s=3.681 feat_s=0.411 dtw_s=3.844 psola_s=1.367 io_s=7.932 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=16.4147 busy_max_s=16.4146 busy_mean_s=16.4146 imbalance=1.0000 yin_s=3.637 feat_s=0.414 dtw_s=3.641 psola_s=1.163 io_s=7.476 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena220 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547713 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 1 --map-by ppr:1:node:PE=28 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 1 --map-by ppr:1:node:PE=28 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=1 ranks_per_node=1 threads=28 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=1 nodes=1 backend=omp threads=28 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=108.7865 busy_max_s=108.7865 busy_mean_s=108.7865 imbalance=1.0000 yin_s=4.752 feat_s=0.572 dtw_s=3.864 psola_s=1.193 io_s=98.278 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=19.3310 busy_max_s=19.3310 busy_mean_s=19.3310 imbalance=1.0000 yin_s=4.815 feat_s=0.560 dtw_s=3.988 psola_s=1.179 io_s=8.654 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=19.3551 busy_max_s=19.3551 busy_mean_s=19.3551 imbalance=1.0000 yin_s=4.799 feat_s=0.561 dtw_s=3.975 psola_s=1.205 io_s=8.676 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena222 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547714 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 2 --map-by ppr:2:node:PE=14 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 2 --map-by ppr:2:node:PE=14 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=2 ranks_per_node=2 threads=14 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=2 nodes=1 backend=omp threads=14 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=40.1918 busy_max_s=40.1918 busy_mean_s=39.8096 imbalance=1.0096 yin_s=10.624 feat_s=1.480 dtw_s=5.611 psola_s=1.740 io_s=60.035 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=14.6178 busy_max_s=14.6178 busy_mean_s=14.2692 imbalance=1.0244 yin_s=10.579 feat_s=1.498 dtw_s=5.562 psola_s=1.773 io_s=8.992 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=14.8045 busy_max_s=14.8045 busy_mean_s=14.3137 imbalance=1.0343 yin_s=10.510 feat_s=1.488 dtw_s=5.734 psola_s=1.723 io_s=9.036 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena218 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547715 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=4 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=4 nodes=1 backend=omp threads=7 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=13.2511 busy_max_s=13.2510 busy_mean_s=12.9070 imbalance=1.0267 yin_s=14.342 feat_s=2.010 dtw_s=7.814 psola_s=2.396 io_s=24.935 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=9.7535 busy_max_s=9.7535 busy_mean_s=9.3068 imbalance=1.0480 yin_s=15.662 feat_s=2.187 dtw_s=7.854 psola_s=2.405 io_s=8.985 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=9.7602 busy_max_s=9.7602 busy_mean_s=9.3104 imbalance=1.0483 yin_s=15.687 feat_s=2.205 dtw_s=7.827 psola_s=2.395 io_s=8.992 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena222 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547716 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 7 --map-by ppr:7:node:PE=4 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 7 --map-by ppr:7:node:PE=4 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=7 ranks_per_node=7 threads=4 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=7 nodes=1 backend=omp threads=4 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=10.6502 busy_max_s=10.6500 busy_mean_s=10.4422 imbalance=1.0199 yin_s=22.297 feat_s=3.254 dtw_s=12.174 psola_s=3.678 io_s=31.564 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=8.2296 busy_max_s=8.2295 busy_mean_s=7.2398 imbalance=1.1367 yin_s=22.711 feat_s=3.313 dtw_s=12.119 psola_s=3.699 io_s=8.703 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=8.2196 busy_max_s=8.2196 busy_mean_s=7.2662 imbalance=1.1312 yin_s=22.781 feat_s=3.334 dtw_s=12.176 psola_s=3.734 io_s=8.702 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena223 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547717 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 14 --map-by ppr:14:node:PE=2 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 14 --map-by ppr:14:node:PE=2 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=14 ranks_per_node=14 threads=2 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=14 nodes=1 backend=omp threads=2 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=8.9958 busy_max_s=8.9956 busy_mean_s=8.6399 imbalance=1.0412 yin_s=48.228 feat_s=6.947 dtw_s=27.292 psola_s=7.757 io_s=30.541 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=7.7199 busy_max_s=7.7198 busy_mean_s=7.3066 imbalance=1.0566 yin_s=48.385 feat_s=7.095 dtw_s=27.512 psola_s=7.805 io_s=11.263 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=7.7114 busy_max_s=7.7113 busy_mean_s=7.3139 imbalance=1.0543 yin_s=48.724 feat_s=7.033 dtw_s=27.346 psola_s=7.787 io_s=11.281 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena223 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547718 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 28 --map-by ppr:28:node:PE=1 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 28 --map-by ppr:28:node:PE=1 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=28 ranks_per_node=28 threads=1 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=28 nodes=1 backend=omp threads=1 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=7.0134 busy_max_s=7.0133 busy_mean_s=6.7042 imbalance=1.0461 yin_s=84.768 feat_s=12.271 dtw_s=52.305 psola_s=13.437 io_s=24.840 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=7.0318 busy_max_s=7.0317 busy_mean_s=6.4471 imbalance=1.0907 yin_s=86.348 feat_s=12.591 dtw_s=52.972 psola_s=13.543 io_s=14.909 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=7.0290 busy_max_s=7.0289 busy_mean_s=6.4150 imbalance=1.0957 yin_s=85.528 feat_s=12.465 dtw_s=53.011 psola_s=13.520 io_s=14.937 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena217 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547719 nodes=2
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 8 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 8 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=strong machine=athena backend=omp nodes=2 ranks=8 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=8 nodes=2 backend=omp threads=7 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=13.1549 busy_max_s=13.1548 busy_mean_s=12.1888 imbalance=1.0793 yin_s=13.784 feat_s=2.005 dtw_s=8.086 psola_s=2.490 io_s=70.951 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=5.0560 busy_max_s=5.0558 busy_mean_s=4.4508 imbalance=1.1359 yin_s=13.925 feat_s=1.983 dtw_s=8.060 psola_s=2.469 io_s=8.959 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=5.0723 busy_max_s=5.0722 busy_mean_s=4.4530 imbalance=1.1391 yin_s=13.957 feat_s=1.983 dtw_s=8.040 psola_s=2.477 io_s=8.959 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=2 ranks=8 ranks_per_node=4 threads=7 schedule=block manifest=batch/weak_96.txt
+MPIINFO ranks=8 nodes=2 backend=omp threads=7 schedule=block jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=12.4641 busy_max_s=12.4640 busy_mean_s=6.4332 imbalance=1.9374 yin_s=13.588 feat_s=1.910 dtw_s=8.145 psola_s=2.545 io_s=25.053 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=6.9335 busy_max_s=6.9334 busy_mean_s=4.4388 imbalance=1.5620 yin_s=13.483 feat_s=2.025 dtw_s=8.111 psola_s=2.526 io_s=9.142 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=6.8975 busy_max_s=6.8974 busy_mean_s=4.4390 imbalance=1.5538 yin_s=13.475 feat_s=2.014 dtw_s=8.129 psola_s=2.518 io_s=9.155 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=2 ranks=8 ranks_per_node=4 threads=7 schedule=cyclic manifest=batch/weak_96.txt
+MPIINFO ranks=8 nodes=2 backend=omp threads=7 schedule=cyclic jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=5.1292 busy_max_s=5.1291 busy_mean_s=4.3686 imbalance=1.1741 yin_s=13.296 feat_s=1.919 dtw_s=8.083 psola_s=2.490 io_s=8.968 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=5.0842 busy_max_s=5.0841 busy_mean_s=4.3374 imbalance=1.1722 yin_s=13.124 feat_s=1.932 dtw_s=8.062 psola_s=2.436 io_s=8.945 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=5.0476 busy_max_s=5.0476 busy_mean_s=4.3327 imbalance=1.1650 yin_s=13.109 feat_s=1.917 dtw_s=8.048 psola_s=2.441 io_s=8.950 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena208 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547720 nodes=4
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+CPUINFO CPU(s) scaling MHz: 98%
+TRY LAUNCHER: mpirun -np 16 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 16 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=strong machine=athena backend=omp nodes=4 ranks=16 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=16 nodes=4 backend=omp threads=7 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=5.6689 busy_max_s=5.6688 busy_mean_s=4.7932 imbalance=1.1827 yin_s=18.051 feat_s=2.800 dtw_s=9.690 psola_s=3.646 io_s=42.396 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=3.1363 busy_max_s=3.1363 busy_mean_s=2.6608 imbalance=1.1787 yin_s=17.918 feat_s=2.771 dtw_s=9.654 psola_s=3.569 io_s=8.522 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=3.0399 busy_max_s=3.0398 busy_mean_s=2.5776 imbalance=1.1793 yin_s=17.297 feat_s=2.654 dtw_s=9.247 psola_s=3.278 io_s=8.632 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=4 ranks=16 ranks_per_node=4 threads=7 schedule=block manifest=batch/weak_96.txt
+MPIINFO ranks=16 nodes=4 backend=omp threads=7 schedule=block jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=10.8206 busy_max_s=10.8204 busy_mean_s=4.5751 imbalance=2.3651 yin_s=17.799 feat_s=2.722 dtw_s=9.198 psola_s=3.504 io_s=39.860 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=5.3562 busy_max_s=5.3561 busy_mean_s=2.6371 imbalance=2.0311 yin_s=18.099 feat_s=2.760 dtw_s=9.139 psola_s=3.478 io_s=8.596 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=5.2096 busy_max_s=5.2095 busy_mean_s=2.6314 imbalance=1.9798 yin_s=18.116 feat_s=2.744 dtw_s=9.053 psola_s=3.448 io_s=8.617 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=4 ranks=16 ranks_per_node=4 threads=7 schedule=cyclic manifest=batch/weak_96.txt
+MPIINFO ranks=16 nodes=4 backend=omp threads=7 schedule=cyclic jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=4.0527 busy_max_s=4.0527 busy_mean_s=3.0671 imbalance=1.3213 yin_s=17.267 feat_s=2.639 dtw_s=9.192 psola_s=3.437 io_s=16.423 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=2.7210 busy_max_s=2.7209 busy_mean_s=2.5665 imbalance=1.0602 yin_s=17.104 feat_s=2.648 dtw_s=9.128 psola_s=3.381 io_s=8.674 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=2.6946 busy_max_s=2.6946 busy_mean_s=2.5543 imbalance=1.0549 yin_s=17.085 feat_s=2.632 dtw_s=9.079 psola_s=3.335 io_s=8.610 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena201 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547721 nodes=8
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 32 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 32 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=strong machine=athena backend=omp nodes=8 ranks=32 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=32 nodes=8 backend=omp threads=7 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=2.9100 busy_max_s=2.9097 busy_mean_s=2.2300 imbalance=1.3048 yin_s=22.072 feat_s=3.338 dtw_s=11.631 psola_s=4.486 io_s=29.651 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=2.0094 busy_max_s=2.0093 busy_mean_s=1.5761 imbalance=1.2749 yin_s=22.008 feat_s=3.334 dtw_s=11.522 psola_s=4.395 io_s=8.919 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=1.9738 busy_max_s=1.9738 busy_mean_s=1.5789 imbalance=1.2501 yin_s=22.035 feat_s=3.320 dtw_s=11.536 psola_s=4.388 io_s=8.994 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=8 ranks=32 ranks_per_node=4 threads=7 schedule=block manifest=batch/weak_96.txt
+MPIINFO ranks=32 nodes=8 backend=omp threads=7 schedule=block jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=5.6796 busy_max_s=5.6795 busy_mean_s=2.6843 imbalance=2.1158 yin_s=21.377 feat_s=3.267 dtw_s=11.207 psola_s=4.285 io_s=45.546 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=2.9512 busy_max_s=2.9511 busy_mean_s=1.5449 imbalance=1.9102 yin_s=21.519 feat_s=3.273 dtw_s=11.226 psola_s=4.267 io_s=8.916 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=2.8047 busy_max_s=2.8046 busy_mean_s=1.5314 imbalance=1.8314 yin_s=21.493 feat_s=3.223 dtw_s=11.038 psola_s=4.144 io_s=8.875 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=8 ranks=32 ranks_per_node=4 threads=7 schedule=cyclic manifest=batch/weak_96.txt
+MPIINFO ranks=32 nodes=8 backend=omp threads=7 schedule=cyclic jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=4.2316 busy_max_s=4.2315 busy_mean_s=2.3619 imbalance=1.7916 yin_s=20.180 feat_s=3.049 dtw_s=10.686 psola_s=4.059 io_s=37.371 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=2.5472 busy_max_s=2.5470 busy_mean_s=1.4839 imbalance=1.7164 yin_s=20.164 feat_s=3.031 dtw_s=10.774 psola_s=4.094 io_s=9.201 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=2.5129 busy_max_s=2.5128 busy_mean_s=1.4767 imbalance=1.7017 yin_s=20.069 feat_s=3.031 dtw_s=10.727 psola_s=4.070 io_s=9.117 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena219 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547722 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=strong machine=athena backend=omp nodes=1 ranks=4 ranks_per_node=4 threads=7 schedule=block manifest=batch/weak_96.txt
+MPIINFO ranks=4 nodes=1 backend=omp threads=7 schedule=block jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=39.5231 busy_max_s=39.5230 busy_mean_s=25.2164 imbalance=1.5674 yin_s=16.113 feat_s=2.255 dtw_s=8.319 psola_s=2.466 io_s=71.477 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=11.0243 busy_max_s=11.0243 busy_mean_s=9.6129 imbalance=1.1468 yin_s=16.221 feat_s=2.254 dtw_s=8.366 psola_s=2.478 io_s=8.929 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=11.0055 busy_max_s=11.0054 busy_mean_s=9.5785 imbalance=1.1490 yin_s=16.191 feat_s=2.260 dtw_s=8.367 psola_s=2.467 io_s=8.856 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=1 ranks=4 ranks_per_node=4 threads=7 schedule=cyclic manifest=batch/weak_96.txt
+MPIINFO ranks=4 nodes=1 backend=omp threads=7 schedule=cyclic jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=9.6411 busy_max_s=9.6410 busy_mean_s=9.4936 imbalance=1.0155 yin_s=15.502 feat_s=2.111 dtw_s=8.615 psola_s=2.496 io_s=9.040 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=9.7068 busy_max_s=9.7067 busy_mean_s=9.5226 imbalance=1.0193 yin_s=15.651 feat_s=2.153 dtw_s=8.524 psola_s=2.510 io_s=9.049 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=9.6902 busy_max_s=9.6902 busy_mean_s=9.5476 imbalance=1.0149 yin_s=15.655 feat_s=2.142 dtw_s=8.529 psola_s=2.499 io_s=9.136 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena224 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547723 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=weak machine=athena backend=omp nodes=1 ranks=4 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_24.txt
+MPIINFO ranks=4 nodes=1 backend=omp threads=7 schedule=lpt jobs=24 audio_s=3600.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=5.9300 busy_max_s=5.9299 busy_mean_s=5.8650 imbalance=1.0111 yin_s=3.828 feat_s=0.532 dtw_s=2.143 psola_s=0.634 io_s=16.256 failed=0 checksum=493621.3833
+MPITIME rep=2 wall_s=2.6078 busy_max_s=2.6078 busy_mean_s=2.4297 imbalance=1.0733 yin_s=3.925 feat_s=0.551 dtw_s=2.167 psola_s=0.639 io_s=2.359 failed=0 checksum=493621.3833
+MPITIME rep=3 wall_s=2.6127 busy_max_s=2.6127 busy_mean_s=2.4238 imbalance=1.0779 yin_s=3.910 feat_s=0.545 dtw_s=2.145 psola_s=0.648 io_s=2.370 failed=0 checksum=493621.3833
+MPI DONE
+ENV host=athena218 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547724 nodes=2
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 8 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 8 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=weak machine=athena backend=omp nodes=2 ranks=8 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_48.txt
+MPIINFO ranks=8 nodes=2 backend=omp threads=7 schedule=lpt jobs=48 audio_s=7200.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=5.8822 busy_max_s=5.8821 busy_mean_s=5.7782 imbalance=1.0180 yin_s=7.650 feat_s=1.095 dtw_s=4.095 psola_s=1.209 io_s=32.090 failed=0 checksum=1011438.8984
+MPITIME rep=2 wall_s=2.5714 busy_max_s=2.5713 busy_mean_s=2.3369 imbalance=1.1003 yin_s=7.653 feat_s=1.088 dtw_s=4.142 psola_s=1.209 io_s=4.508 failed=0 checksum=1011438.8984
+MPITIME rep=3 wall_s=2.5763 busy_max_s=2.5763 busy_mean_s=2.3364 imbalance=1.1027 yin_s=7.675 feat_s=1.087 dtw_s=4.115 psola_s=1.214 io_s=4.507 failed=0 checksum=1011438.8984
+MPI DONE
+ENV host=athena208 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547827 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+CPUINFO CPU(s) scaling MHz: 98%
+TRY LAUNCHER: mpirun -np 1 --map-by ppr:1:node:PE=28 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 1 --map-by ppr:1:node:PE=28 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=1 ranks_per_node=1 threads=28 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=1 nodes=1 backend=omp threads=28 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=16.4796 busy_max_s=16.4796 busy_mean_s=16.4796 imbalance=1.0000 yin_s=6.890 feat_s=0.910 dtw_s=5.105 psola_s=1.539 io_s=1.983 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=15.2976 busy_max_s=15.2976 busy_mean_s=15.2976 imbalance=1.0000 yin_s=6.237 feat_s=0.837 dtw_s=4.757 psola_s=1.444 io_s=1.974 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=15.3935 busy_max_s=15.3935 busy_mean_s=15.3935 imbalance=1.0000 yin_s=6.426 feat_s=0.835 dtw_s=4.709 psola_s=1.439 io_s=1.935 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena208 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547828 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+CPUINFO CPU(s) scaling MHz: 98%
+TRY LAUNCHER: mpirun -np 2 --map-by ppr:2:node:PE=14 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 2 --map-by ppr:2:node:PE=14 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=2 ranks_per_node=2 threads=14 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=2 nodes=1 backend=omp threads=14 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=12.1627 busy_max_s=12.1625 busy_mean_s=11.3662 imbalance=1.0701 yin_s=10.645 feat_s=1.518 dtw_s=6.132 psola_s=2.120 io_s=2.270 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=11.6210 busy_max_s=11.6210 busy_mean_s=11.3183 imbalance=1.0267 yin_s=11.398 feat_s=1.587 dtw_s=5.953 psola_s=2.066 io_s=1.592 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=11.3200 busy_max_s=11.3199 busy_mean_s=10.7994 imbalance=1.0482 yin_s=10.672 feat_s=1.524 dtw_s=5.767 psola_s=2.006 io_s=1.586 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena220 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547829 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=4 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=4 nodes=1 backend=omp threads=7 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=7.7448 busy_max_s=7.7447 busy_mean_s=7.3359 imbalance=1.0557 yin_s=15.740 feat_s=2.198 dtw_s=7.599 psola_s=2.412 io_s=1.336 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=7.7711 busy_max_s=7.7711 busy_mean_s=7.3625 imbalance=1.0555 yin_s=15.886 feat_s=2.188 dtw_s=7.584 psola_s=2.396 io_s=1.338 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=7.7139 busy_max_s=7.7138 busy_mean_s=7.3136 imbalance=1.0547 yin_s=15.724 feat_s=2.181 dtw_s=7.572 psola_s=2.385 io_s=1.333 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena222 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547830 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 7 --map-by ppr:7:node:PE=4 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 7 --map-by ppr:7:node:PE=4 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=7 ranks_per_node=7 threads=4 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=7 nodes=1 backend=omp threads=4 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=7.8590 busy_max_s=7.8588 busy_mean_s=6.5918 imbalance=1.1922 yin_s=24.379 feat_s=3.584 dtw_s=12.553 psola_s=3.950 io_s=1.612 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=7.7891 busy_max_s=7.7891 busy_mean_s=6.4886 imbalance=1.2004 yin_s=24.032 feat_s=3.545 dtw_s=12.375 psola_s=3.800 io_s=1.608 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=7.8012 busy_max_s=7.8012 busy_mean_s=6.5940 imbalance=1.1831 yin_s=24.400 feat_s=3.591 dtw_s=12.622 psola_s=3.908 io_s=1.575 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena206 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547831 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 14 --map-by ppr:14:node:PE=2 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 14 --map-by ppr:14:node:PE=2 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=14 ranks_per_node=14 threads=2 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=14 nodes=1 backend=omp threads=2 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=7.2761 busy_max_s=7.2761 busy_mean_s=6.6106 imbalance=1.1007 yin_s=50.385 feat_s=8.229 dtw_s=22.647 psola_s=8.815 io_s=2.419 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=7.2905 busy_max_s=7.2904 busy_mean_s=6.6880 imbalance=1.0901 yin_s=51.254 feat_s=8.288 dtw_s=23.183 psola_s=8.938 io_s=1.918 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=7.5439 busy_max_s=7.5438 busy_mean_s=6.7004 imbalance=1.1259 yin_s=51.528 feat_s=8.327 dtw_s=23.018 psola_s=8.931 io_s=1.948 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena214 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547832 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 28 --map-by ppr:28:node:PE=1 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 28 --map-by ppr:28:node:PE=1 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=hybrid machine=athena backend=omp nodes=1 ranks=28 ranks_per_node=28 threads=1 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=28 nodes=1 backend=omp threads=1 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=6.2359 busy_max_s=6.2357 busy_mean_s=5.6614 imbalance=1.1014 yin_s=78.527 feat_s=11.868 dtw_s=48.882 psola_s=12.931 io_s=5.879 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=6.1448 busy_max_s=6.1447 busy_mean_s=5.6002 imbalance=1.0972 yin_s=77.994 feat_s=11.701 dtw_s=48.359 psola_s=12.751 io_s=5.558 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=6.2964 busy_max_s=6.2963 busy_mean_s=5.6752 imbalance=1.1094 yin_s=78.510 feat_s=11.708 dtw_s=49.560 psola_s=12.733 io_s=5.875 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena219 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547833 nodes=2
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 8 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 8 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=strong machine=athena backend=omp nodes=2 ranks=8 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=8 nodes=2 backend=omp threads=7 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=5.3828 busy_max_s=5.3827 busy_mean_s=3.8601 imbalance=1.3944 yin_s=14.566 feat_s=2.089 dtw_s=8.242 psola_s=2.521 io_s=3.346 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=4.1245 busy_max_s=4.1244 busy_mean_s=3.7756 imbalance=1.0924 yin_s=15.297 feat_s=2.200 dtw_s=8.202 psola_s=2.501 io_s=1.919 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=4.2070 busy_max_s=4.2070 busy_mean_s=3.7731 imbalance=1.1150 yin_s=15.422 feat_s=2.211 dtw_s=8.272 psola_s=2.523 io_s=1.674 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=2 ranks=8 ranks_per_node=4 threads=7 schedule=block manifest=batch/weak_96.txt
+MPIINFO ranks=8 nodes=2 backend=omp threads=7 schedule=block jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=5.3467 busy_max_s=5.3465 busy_mean_s=3.5838 imbalance=1.4919 yin_s=14.167 feat_s=2.052 dtw_s=8.033 psola_s=2.478 io_s=1.834 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=5.3340 busy_max_s=5.3339 busy_mean_s=3.6226 imbalance=1.4724 yin_s=14.370 feat_s=2.117 dtw_s=8.057 psola_s=2.468 io_s=1.834 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=5.3362 busy_max_s=5.3361 busy_mean_s=3.6059 imbalance=1.4798 yin_s=14.346 feat_s=2.109 dtw_s=8.037 psola_s=2.472 io_s=1.769 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=2 ranks=8 ranks_per_node=4 threads=7 schedule=cyclic manifest=batch/weak_96.txt
+MPIINFO ranks=8 nodes=2 backend=omp threads=7 schedule=cyclic jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=3.9375 busy_max_s=3.9374 busy_mean_s=3.6078 imbalance=1.0914 yin_s=14.147 feat_s=2.063 dtw_s=8.294 psola_s=2.500 io_s=1.748 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=3.8723 busy_max_s=3.8722 busy_mean_s=3.6409 imbalance=1.0635 yin_s=14.570 feat_s=2.118 dtw_s=8.267 psola_s=2.488 io_s=1.588 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=3.8584 busy_max_s=3.8584 busy_mean_s=3.6330 imbalance=1.0621 yin_s=14.568 feat_s=2.123 dtw_s=8.226 psola_s=2.487 io_s=1.576 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena210 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547834 nodes=4
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 16 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 16 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=strong machine=athena backend=omp nodes=4 ranks=16 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=16 nodes=4 backend=omp threads=7 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=3.4271 busy_max_s=3.4270 busy_mean_s=2.1902 imbalance=1.5647 yin_s=16.557 feat_s=2.428 dtw_s=8.978 psola_s=3.031 io_s=3.981 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=2.5206 busy_max_s=2.5205 busy_mean_s=1.9401 imbalance=1.2992 yin_s=15.538 feat_s=2.295 dtw_s=8.456 psola_s=2.712 io_s=1.970 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=2.1280 busy_max_s=2.1279 busy_mean_s=1.8292 imbalance=1.1633 yin_s=14.664 feat_s=2.123 dtw_s=7.937 psola_s=2.510 io_s=1.961 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=4 ranks=16 ranks_per_node=4 threads=7 schedule=block manifest=batch/weak_96.txt
+MPIINFO ranks=16 nodes=4 backend=omp threads=7 schedule=block jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=3.5120 busy_max_s=3.5119 busy_mean_s=2.0035 imbalance=1.7529 yin_s=16.010 feat_s=2.360 dtw_s=8.429 psola_s=2.828 io_s=2.344 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=2.9464 busy_max_s=2.9452 busy_mean_s=1.8909 imbalance=1.5576 yin_s=15.263 feat_s=2.257 dtw_s=8.227 psola_s=2.675 io_s=1.724 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=3.0879 busy_max_s=3.0878 busy_mean_s=1.9156 imbalance=1.6119 yin_s=15.472 feat_s=2.289 dtw_s=8.267 psola_s=2.718 io_s=1.821 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=4 ranks=16 ranks_per_node=4 threads=7 schedule=cyclic manifest=batch/weak_96.txt
+MPIINFO ranks=16 nodes=4 backend=omp threads=7 schedule=cyclic jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=2.5088 busy_max_s=2.5087 busy_mean_s=1.9472 imbalance=1.2883 yin_s=15.112 feat_s=2.256 dtw_s=8.543 psola_s=2.849 io_s=2.342 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=2.3466 busy_max_s=2.3432 busy_mean_s=1.7821 imbalance=1.3148 yin_s=14.175 feat_s=2.122 dtw_s=8.041 psola_s=2.574 io_s=1.554 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=2.3488 busy_max_s=2.3482 busy_mean_s=1.9193 imbalance=1.2235 yin_s=15.096 feat_s=2.308 dtw_s=8.407 psola_s=2.829 io_s=2.021 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena206 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547835 nodes=8
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 32 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 32 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=strong machine=athena backend=omp nodes=8 ranks=32 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_96.txt
+MPIINFO ranks=32 nodes=8 backend=omp threads=7 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=2.3861 busy_max_s=2.3859 busy_mean_s=1.3229 imbalance=1.8035 yin_s=20.498 feat_s=2.970 dtw_s=10.588 psola_s=3.734 io_s=4.387 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=2.0268 busy_max_s=2.0267 busy_mean_s=1.2508 imbalance=1.6203 yin_s=20.255 feat_s=2.977 dtw_s=10.521 psola_s=3.739 io_s=2.306 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=1.9557 busy_max_s=1.9556 busy_mean_s=1.2385 imbalance=1.5790 yin_s=20.039 feat_s=2.944 dtw_s=10.441 psola_s=3.675 io_s=2.287 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=8 ranks=32 ranks_per_node=4 threads=7 schedule=block manifest=batch/weak_96.txt
+MPIINFO ranks=32 nodes=8 backend=omp threads=7 schedule=block jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=3.3250 busy_max_s=3.3249 busy_mean_s=1.2468 imbalance=2.6667 yin_s=19.648 feat_s=2.786 dtw_s=10.518 psola_s=3.561 io_s=3.182 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=3.3693 busy_max_s=3.3692 busy_mean_s=1.2188 imbalance=2.7643 yin_s=19.695 feat_s=2.830 dtw_s=10.482 psola_s=3.594 io_s=2.200 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=3.3736 busy_max_s=3.3734 busy_mean_s=1.2123 imbalance=2.7827 yin_s=19.519 feat_s=2.793 dtw_s=10.449 psola_s=3.582 io_s=2.248 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=8 ranks=32 ranks_per_node=4 threads=7 schedule=cyclic manifest=batch/weak_96.txt
+MPIINFO ranks=32 nodes=8 backend=omp threads=7 schedule=cyclic jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=2.1228 busy_max_s=2.1224 busy_mean_s=1.1599 imbalance=1.8299 yin_s=19.044 feat_s=2.744 dtw_s=9.326 psola_s=3.312 io_s=2.537 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=2.0732 busy_max_s=2.0728 busy_mean_s=1.0979 imbalance=1.8880 yin_s=17.883 feat_s=2.626 dtw_s=9.236 psola_s=3.178 io_s=2.072 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=2.0536 busy_max_s=2.0528 busy_mean_s=1.0989 imbalance=1.8680 yin_s=17.878 feat_s=2.647 dtw_s=9.254 psola_s=3.159 io_s=2.092 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena209 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547836 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=strong machine=athena backend=omp nodes=1 ranks=4 ranks_per_node=4 threads=7 schedule=block manifest=batch/weak_96.txt
+MPIINFO ranks=4 nodes=1 backend=omp threads=7 schedule=block jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=11.1646 busy_max_s=11.1645 busy_mean_s=9.0390 imbalance=1.2352 yin_s=18.540 feat_s=2.650 dtw_s=9.151 psola_s=3.326 io_s=2.317 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=10.2731 busy_max_s=10.2731 busy_mean_s=8.5833 imbalance=1.1969 yin_s=17.786 feat_s=2.612 dtw_s=8.882 psola_s=3.184 io_s=1.751 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=10.3635 busy_max_s=10.3635 busy_mean_s=8.5617 imbalance=1.2104 yin_s=17.788 feat_s=2.595 dtw_s=8.895 psola_s=3.195 io_s=1.672 failed=0 checksum=2000270.5146
+RUN exp=strong machine=athena backend=omp nodes=1 ranks=4 ranks_per_node=4 threads=7 schedule=cyclic manifest=batch/weak_96.txt
+MPIINFO ranks=4 nodes=1 backend=omp threads=7 schedule=cyclic jobs=96 audio_s=14400.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=9.2357 busy_max_s=9.2356 busy_mean_s=8.8883 imbalance=1.0391 yin_s=18.311 feat_s=2.668 dtw_s=9.140 psola_s=3.333 io_s=1.891 failed=0 checksum=2000270.5146
+MPITIME rep=2 wall_s=8.8463 busy_max_s=8.8462 busy_mean_s=8.4168 imbalance=1.0510 yin_s=17.280 feat_s=2.483 dtw_s=8.832 psola_s=3.111 io_s=1.785 failed=0 checksum=2000270.5146
+MPITIME rep=3 wall_s=8.8182 busy_max_s=8.8182 busy_mean_s=8.2253 imbalance=1.0721 yin_s=16.822 feat_s=2.454 dtw_s=8.732 psola_s=3.071 io_s=1.686 failed=0 checksum=2000270.5146
+MPI DONE
+ENV host=athena210 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547837 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=weak machine=athena backend=omp nodes=1 ranks=4 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_24.txt
+MPIINFO ranks=4 nodes=1 backend=omp threads=7 schedule=lpt jobs=24 audio_s=3600.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=3.6434 busy_max_s=3.6433 busy_mean_s=3.2586 imbalance=1.1181 yin_s=6.184 feat_s=0.877 dtw_s=3.421 psola_s=1.200 io_s=1.252 failed=0 checksum=493621.3833
+MPITIME rep=2 wall_s=3.6552 busy_max_s=3.6552 busy_mean_s=3.2768 imbalance=1.1155 yin_s=6.270 feat_s=0.897 dtw_s=3.385 psola_s=1.210 io_s=1.222 failed=0 checksum=493621.3833
+MPITIME rep=3 wall_s=3.5423 busy_max_s=3.5422 busy_mean_s=3.2046 imbalance=1.1053 yin_s=6.105 feat_s=0.855 dtw_s=3.324 psola_s=1.190 io_s=1.223 failed=0 checksum=493621.3833
+MPI DONE
+ENV host=athena220 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3547838 nodes=2
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 8 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 8 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=weak machine=athena backend=omp nodes=2 ranks=8 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_48.txt
+MPIINFO ranks=8 nodes=2 backend=omp threads=7 schedule=lpt jobs=48 audio_s=7200.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=2.2113 busy_max_s=2.2112 busy_mean_s=1.7926 imbalance=1.2336 yin_s=7.303 feat_s=1.048 dtw_s=3.946 psola_s=1.253 io_s=0.760 failed=0 checksum=1011438.8984
+MPITIME rep=2 wall_s=2.2260 busy_max_s=2.2179 busy_mean_s=1.7994 imbalance=1.2326 yin_s=7.353 feat_s=1.047 dtw_s=3.958 psola_s=1.257 io_s=0.747 failed=0 checksum=1011438.8984
+MPITIME rep=3 wall_s=2.2434 busy_max_s=2.2434 busy_mean_s=1.8115 imbalance=1.2384 yin_s=7.390 feat_s=1.053 dtw_s=3.983 psola_s=1.266 io_s=0.765 failed=0 checksum=1011438.8984
+MPI DONE
+ENV host=athena208 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3548828 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+CPUINFO CPU(s) scaling MHz: 98%
+TRY LAUNCHER: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 4 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=weak machine=athena backend=omp nodes=1 ranks=4 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_24.txt
+MPIINFO ranks=4 nodes=1 backend=omp threads=7 schedule=lpt jobs=24 audio_s=3600.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=4.0561 busy_max_s=4.0561 busy_mean_s=3.6894 imbalance=1.0994 yin_s=6.223 feat_s=0.960 dtw_s=3.057 psola_s=1.228 io_s=3.275 failed=0 checksum=493621.3833
+MPITIME rep=2 wall_s=2.5666 busy_max_s=2.5665 busy_mean_s=2.5108 imbalance=1.0222 yin_s=5.207 feat_s=0.782 dtw_s=2.656 psola_s=0.973 io_s=0.411 failed=0 checksum=493621.3833
+MPITIME rep=3 wall_s=2.1106 busy_max_s=2.1106 busy_mean_s=1.9845 imbalance=1.0635 yin_s=4.140 feat_s=0.621 dtw_s=2.048 psola_s=0.717 io_s=0.400 failed=0 checksum=493621.3833
+MPI DONE
+ENV host=athena201 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=28 gpu=
+BUILD OK targets=harmony_mpi job=3548829 nodes=2
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+TRY LAUNCHER: mpirun -np 8 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+LAUNCHER OK: mpirun -np 8 --map-by ppr:4:node:PE=7 --bind-to core -x OMP_NUM_THREADS -x OMP_PROC_BIND -x OMP_PLACES
+RUN exp=weak machine=athena backend=omp nodes=2 ranks=8 ranks_per_node=4 threads=7 schedule=lpt manifest=batch/weak_48.txt
+MPIINFO ranks=8 nodes=2 backend=omp threads=7 schedule=lpt jobs=48 audio_s=7200.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=3.4440 busy_max_s=3.4438 busy_mean_s=2.8679 imbalance=1.2008 yin_s=11.469 feat_s=1.720 dtw_s=5.794 psola_s=2.133 io_s=1.734 failed=0 checksum=1011438.8984
+MPITIME rep=2 wall_s=2.8199 busy_max_s=2.8198 busy_mean_s=2.6545 imbalance=1.0623 yin_s=10.885 feat_s=1.674 dtw_s=5.567 psola_s=2.048 io_s=0.977 failed=0 checksum=1011438.8984
+MPITIME rep=3 wall_s=2.7402 busy_max_s=2.7402 busy_mean_s=2.3262 imbalance=1.1779 yin_s=9.465 feat_s=1.409 dtw_s=4.946 psola_s=1.719 io_s=0.975 failed=0 checksum=1011438.8984
+MPI DONE
+ENV host=athena514 gcc=10.5.0 mpicxx=/opt/openmpi-4.1.6/bin/mpicxx nvcc=/usr/local/cuda-12.9/bin/nvcc arch=-arch=sm_70 cpus=2 gpu=Tesla V100S-PCIE-32GB
+BUILD OK targets=harmony_mpi_cuda job=3547535 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+GPUS GPU 0: Tesla V100S-PCIE-32GB (UUID: GPU-1f432973-8c97-f75a-9faa-f0b448d425c2);
+TRY LAUNCHER: mpirun -np 1 --map-by ppr:1:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+LAUNCHER OK: mpirun -np 1 --map-by ppr:1:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+RUN exp=mpigpu machine=athena backend=cuda nodes=1 ranks=1 ranks_per_node=1 threads=1 schedule=lpt manifest=batch/weak_96.txt
+[1795321557.969578] [athena514:876401:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795321558.035864] [athena514:876401:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+MPIINFO ranks=1 nodes=1 backend=cuda threads=1 schedule=lpt jobs=96 audio_s=0.0 yin=fft dtw=tiled gpu="Tesla V100S-PCIE-32GB"
+MPITIME rep=1 wall_s=0.0005 busy_max_s=0.0005 busy_mean_s=0.0005 imbalance=1.0000 yin_s=0.000 feat_s=0.000 dtw_s=0.000 psola_s=0.000 io_s=0.000 failed=96 checksum=0.0000
+MPITIME rep=2 wall_s=0.0004 busy_max_s=0.0004 busy_mean_s=0.0004 imbalance=1.0000 yin_s=0.000 feat_s=0.000 dtw_s=0.000 psola_s=0.000 io_s=0.000 failed=96 checksum=0.0000
+MPITIME rep=3 wall_s=0.0004 busy_max_s=0.0004 busy_mean_s=0.0004 imbalance=1.0000 yin_s=0.000 feat_s=0.000 dtw_s=0.000 psola_s=0.000 io_s=0.000 failed=96 checksum=0.0000
+MPIGPU DONE
+ENV host=athena514 gcc=10.5.0 mpicxx=/opt/openmpi-4.1.6/bin/mpicxx nvcc=/usr/local/cuda-12.9/bin/nvcc arch=-arch=sm_70 cpus=4 gpu=Tesla V100S-PCIE-32GB
+BUILD OK targets=harmony_mpi_cuda job=3547536 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+GPUS GPU 0: Tesla V100S-PCIE-32GB (UUID: GPU-1f432973-8c97-f75a-9faa-f0b448d425c2);GPU 1: Tesla V100S-PCIE-32GB (UUID: GPU-dd62c825-ac4c-41b2-211e-08d0df114e7b);
+TRY LAUNCHER: mpirun -np 2 --map-by ppr:2:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+LAUNCHER OK: mpirun -np 2 --map-by ppr:2:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+RUN exp=mpigpu machine=athena backend=cuda nodes=1 ranks=2 ranks_per_node=2 threads=1 schedule=lpt manifest=batch/weak_96.txt
+[1795321591.614717] [athena514:876785:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795321591.614807] [athena514:876784:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795321591.684684] [athena514:876785:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795321591.684721] [athena514:876784:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+MPIINFO ranks=2 nodes=1 backend=cuda threads=1 schedule=lpt jobs=96 audio_s=0.0 yin=fft dtw=tiled gpu="Tesla V100S-PCIE-32GB"
+MPITIME rep=1 wall_s=0.0003 busy_max_s=0.0003 busy_mean_s=0.0002 imbalance=1.9968 yin_s=0.000 feat_s=0.000 dtw_s=0.000 psola_s=0.000 io_s=0.000 failed=96 checksum=0.0000
+MPITIME rep=2 wall_s=0.0003 busy_max_s=0.0003 busy_mean_s=0.0002 imbalance=1.9975 yin_s=0.000 feat_s=0.000 dtw_s=0.000 psola_s=0.000 io_s=0.000 failed=96 checksum=0.0000
+MPITIME rep=3 wall_s=0.0003 busy_max_s=0.0003 busy_mean_s=0.0002 imbalance=1.9995 yin_s=0.000 feat_s=0.000 dtw_s=0.000 psola_s=0.000 io_s=0.000 failed=96 checksum=0.0000
+MPIGPU DONE
+ENV host=athena513 gcc=10.5.0 mpicxx=/opt/openmpi-4.1.6/bin/mpicxx nvcc=/usr/local/cuda-12.9/bin/nvcc arch=-arch=sm_70 cpus=2 gpu=Tesla V100S-PCIE-32GB
+BUILD OK targets=harmony_mpi_cuda job=3547728 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+GPUS GPU 0: Tesla V100S-PCIE-32GB (UUID: GPU-bb6988a1-d307-91fe-5528-bb64e5b6cfb2);
+TRY LAUNCHER: mpirun -np 1 --map-by ppr:1:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+LAUNCHER OK: mpirun -np 1 --map-by ppr:1:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+RUN exp=mpigpu machine=athena backend=cuda nodes=1 ranks=1 ranks_per_node=1 threads=1 schedule=lpt manifest=batch/weak_96.txt
+[1795322368.511321] [athena513:2964514:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795322368.568890] [athena513:2964514:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+MPIINFO ranks=1 nodes=1 backend=cuda threads=1 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=tiled gpu="Tesla V100S-PCIE-32GB"
+MPITIME rep=1 wall_s=59.8016 busy_max_s=59.8015 busy_mean_s=59.8015 imbalance=1.0000 yin_s=0.984 feat_s=0.618 dtw_s=1.228 psola_s=1.290 io_s=55.608 failed=0 checksum=2000270.5479
+MPITIME rep=2 wall_s=12.4594 busy_max_s=12.4594 busy_mean_s=12.4594 imbalance=1.0000 yin_s=0.965 feat_s=0.612 dtw_s=1.218 psola_s=1.298 io_s=8.290 failed=0 checksum=2000270.5479
+MPITIME rep=3 wall_s=12.3860 busy_max_s=12.3859 busy_mean_s=12.3859 imbalance=1.0000 yin_s=0.971 feat_s=0.613 dtw_s=1.225 psola_s=1.305 io_s=8.198 failed=0 checksum=2000270.5479
+MPIGPU DONE
+ENV host=athena514 gcc=10.5.0 mpicxx=/opt/openmpi-4.1.6/bin/mpicxx nvcc=/usr/local/cuda-12.9/bin/nvcc arch=-arch=sm_70 cpus=4 gpu=Tesla V100S-PCIE-32GB
+BUILD OK targets=harmony_mpi_cuda job=3547729 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+GPUS GPU 0: Tesla V100S-PCIE-32GB (UUID: GPU-1f432973-8c97-f75a-9faa-f0b448d425c2);GPU 1: Tesla V100S-PCIE-32GB (UUID: GPU-dd62c825-ac4c-41b2-211e-08d0df114e7b);
+TRY LAUNCHER: mpirun -np 2 --map-by ppr:2:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+LAUNCHER OK: mpirun -np 2 --map-by ppr:2:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+RUN exp=mpigpu machine=athena backend=cuda nodes=1 ranks=2 ranks_per_node=2 threads=1 schedule=lpt manifest=batch/weak_96.txt
+[1795322373.125606] [athena514:878237:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795322373.143718] [athena514:878236:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795322373.212016] [athena514:878237:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795322373.211999] [athena514:878236:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+MPIINFO ranks=2 nodes=1 backend=cuda threads=1 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=tiled gpu="Tesla V100S-PCIE-32GB"
+MPITIME rep=1 wall_s=28.0022 busy_max_s=28.0019 busy_mean_s=27.9957 imbalance=1.0002 yin_s=0.979 feat_s=0.625 dtw_s=1.238 psola_s=1.177 io_s=51.926 failed=0 checksum=2000270.5479
+MPITIME rep=2 wall_s=6.1284 busy_max_s=6.1284 busy_mean_s=5.8620 imbalance=1.0454 yin_s=0.933 feat_s=0.608 dtw_s=1.226 psola_s=1.184 io_s=7.719 failed=0 checksum=2000270.5479
+MPITIME rep=3 wall_s=6.4336 busy_max_s=6.4335 busy_mean_s=6.0105 imbalance=1.0704 yin_s=0.924 feat_s=0.611 dtw_s=1.218 psola_s=1.208 io_s=7.998 failed=0 checksum=2000270.5479
+MPIGPU DONE
+ENV host=athena513 gcc=10.5.0 mpicxx=/opt/openmpi-4.1.6/bin/mpicxx nvcc=/usr/local/cuda-12.9/bin/nvcc arch=-arch=sm_70 cpus=2 gpu=Tesla V100S-PCIE-32GB
+BUILD OK targets=harmony_mpi_cuda job=3547839 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+GPUS GPU 0: Tesla V100S-PCIE-32GB (UUID: GPU-bb6988a1-d307-91fe-5528-bb64e5b6cfb2);
+TRY LAUNCHER: mpirun -np 1 --map-by ppr:1:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+LAUNCHER OK: mpirun -np 1 --map-by ppr:1:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+RUN exp=mpigpu machine=athena backend=cuda nodes=1 ranks=1 ranks_per_node=1 threads=1 schedule=lpt manifest=batch/weak_96.txt
+[1795323211.011530] [athena513:2966078:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795323211.076998] [athena513:2966078:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+MPIINFO ranks=1 nodes=1 backend=cuda threads=1 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=tiled gpu="Tesla V100S-PCIE-32GB"
+MPITIME rep=1 wall_s=5.0331 busy_max_s=5.0331 busy_mean_s=5.0331 imbalance=1.0000 yin_s=0.850 feat_s=0.579 dtw_s=0.991 psola_s=1.230 io_s=1.336 failed=0 checksum=2000270.5479
+MPITIME rep=2 wall_s=4.7637 busy_max_s=4.7637 busy_mean_s=4.7637 imbalance=1.0000 yin_s=0.823 feat_s=0.566 dtw_s=0.976 psola_s=1.132 io_s=1.227 failed=0 checksum=2000270.5479
+MPITIME rep=3 wall_s=4.7951 busy_max_s=4.7951 busy_mean_s=4.7951 imbalance=1.0000 yin_s=0.834 feat_s=0.566 dtw_s=0.976 psola_s=1.124 io_s=1.254 failed=0 checksum=2000270.5479
+MPIGPU DONE
+ENV host=athena514 gcc=10.5.0 mpicxx=/opt/openmpi-4.1.6/bin/mpicxx nvcc=/usr/local/cuda-12.9/bin/nvcc arch=-arch=sm_70 cpus=4 gpu=Tesla V100S-PCIE-32GB
+BUILD OK targets=harmony_mpi_cuda job=3547840 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+GPUS GPU 0: Tesla V100S-PCIE-32GB (UUID: GPU-1f432973-8c97-f75a-9faa-f0b448d425c2);GPU 1: Tesla V100S-PCIE-32GB (UUID: GPU-dd62c825-ac4c-41b2-211e-08d0df114e7b);
+TRY LAUNCHER: mpirun -np 2 --map-by ppr:2:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+LAUNCHER OK: mpirun -np 2 --map-by ppr:2:node --bind-to none -x OMP_NUM_THREADS -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+RUN exp=mpigpu machine=athena backend=cuda nodes=1 ranks=2 ranks_per_node=2 threads=1 schedule=lpt manifest=batch/weak_96.txt
+[1795323213.403595] [athena514:879799:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795323213.405386] [athena514:879800:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795323213.473692] [athena514:879799:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795323213.488304] [athena514:879800:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+MPIINFO ranks=2 nodes=1 backend=cuda threads=1 schedule=lpt jobs=96 audio_s=14400.0 yin=fft dtw=tiled gpu="Tesla V100S-PCIE-32GB"
+MPITIME rep=1 wall_s=2.9400 busy_max_s=2.9399 busy_mean_s=2.8721 imbalance=1.0236 yin_s=0.862 feat_s=0.645 dtw_s=1.019 psola_s=1.470 io_s=1.708 failed=0 checksum=2000270.5479
+MPITIME rep=2 wall_s=2.7182 busy_max_s=2.7182 busy_mean_s=2.6758 imbalance=1.0158 yin_s=0.831 feat_s=0.611 dtw_s=0.986 psola_s=1.285 io_s=1.604 failed=0 checksum=2000270.5479
+MPITIME rep=3 wall_s=2.7166 busy_max_s=2.7166 busy_mean_s=2.6738 imbalance=1.0160 yin_s=0.834 feat_s=0.613 dtw_s=0.986 psola_s=1.286 io_s=1.594 failed=0 checksum=2000270.5479
+MPIGPU DONE
+ENV host=athena214 gcc=14 mpicxx=/opt/openmpi-4.1.8/bin/mpicxx nvcc= arch=-arch=native cpus=4 gpu=
+BUILD OK targets=harmony_cpu harmony_mpi job=3547514 nodes=2
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7713 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=28.945 feat=4.268 dtw=1.784 psola=4.377 total=39.375 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=omp yin=fft frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=0.000e+00 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=132.2
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+TRY: mpirun -np 2 --map-by ppr:1:node --bind-to none -x OMP_NUM_THREADS
+MPIINFO ranks=2 nodes=2 backend=omp threads=4 schedule=lpt jobs=2 audio_s=40.0 yin=fft dtw=- gpu="-"
+MPITIME rep=1 wall_s=0.0731 busy_max_s=0.0730 busy_mean_s=0.0632 imbalance=1.1566 yin_s=0.058 feat_s=0.009 dtw_s=0.004 psola_s=0.009 io_s=0.044 failed=0 checksum=4298.3159
+SMOKE MPI OK with: mpirun -np 2 --map-by ppr:1:node --bind-to none -x OMP_NUM_THREADS
+SMOKE CPU PASSED
+ENV host=athena514 gcc=10.5.0 mpicxx=/opt/openmpi-4.1.6/bin/mpicxx nvcc=/usr/local/cuda-12.9/bin/nvcc arch=-arch=sm_70 cpus=4 gpu=Tesla V100S-PCIE-32GB
+BUILD OK targets=harmony_cuda harmony_mpi_cuda job=3547515 nodes=1
+CPUINFO CPU(s): 128
+CPUINFO Model name: AMD EPYC 7742 64-Core Processor
+CPUINFO Thread(s) per core: 1
+CPUINFO Core(s) per socket: 64
+CPUINFO Socket(s): 2
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="Tesla V100S-PCIE-32GB" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=/lustre/home/misraa3/HPDS_Harmony/data/test/song_01/take_01.wav
+TIME rep=1 yin=2.725 feat=1.259 dtw=1.725 psola=2.466 total=8.175 h2d=1.776 kernel=4.015 d2h=0.583
+CHECK voiced_frames=2696 dtw_cost=1929.257080 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.694e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=540.6
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+TRY: mpirun -np 2 --bind-to none -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+[1795321116.135673] [athena514:875428:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795321116.139019] [athena514:875427:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795321116.205851] [athena514:875428:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+[1795321116.205877] [athena514:875427:0]     ucp_context.c:1177 UCX  WARN  transports 'cuda_copy','cuda_ipc','gdr_copy' are not available, please use one or more of: dc, dc_mlx5, dc_x, ib, mm, posix, rc, rc_mlx5, rc_v, rc_verbs, rc_x, self, shm, sm, sysv, tcp, ud, ud_mlx5, ud_v, ud_verbs, ud_x
+MPIINFO ranks=2 nodes=1 backend=cuda threads=1 schedule=lpt jobs=2 audio_s=40.0 yin=fft dtw=tiled gpu="Tesla V100S-PCIE-32GB"
+MPITIME rep=1 wall_s=0.0295 busy_max_s=0.0295 busy_mean_s=0.0294 imbalance=1.0044 yin_s=0.004 feat_s=0.004 dtw_s=0.004 psola_s=0.006 io_s=0.040 failed=0 checksum=4298.3159
+SMOKE MPIGPU OK with: mpirun -np 2 --bind-to none -x OMPI_MCA_opal_cuda_support -x UCX_TLS -x HWLOC_COMPONENTS
+SMOKE GPU PASSED

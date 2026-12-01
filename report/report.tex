@@ -1,0 +1,397 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}   % Times, as in the IEEE template's PDF (Tectonic has no ptm metrics without it)
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\graphicspath{{figs/}}
+
+\begin{document}
+
+\title{Fast Chordal Vocal Harmonies: Parallel Pitch Tracking, Alignment, and Pitch Correction}
+
+\author{\IEEEauthorblockN{Aryan Misra}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+\textit{Virginia Commonwealth University}\\
+Richmond, Virginia, USA \\
+misraa3@vcu.edu}}
+
+\maketitle
+
+\begin{abstract}
+Making chordal vocal harmonies means lining up and tuning many sung takes against a lead vocal. I parallelized the three heavy steps of my harmony pipeline, YIN pitch tracking, dynamic time warping (DTW) alignment, and TD-PSOLA pitch correction, with OpenMP, CUDA, and MPI, and compared them with an optimized serial C++ baseline. DTW is parallelized as a tiled wavefront on both the CPU and the GPU, YIN uses batched cuFFT, PSOLA uses a conflict-free gather, and batches of takes are spread over nodes and GPUs with three load-balancing schedules. Every parallel version matches the serial code bit for bit, apart from cuFFT rounding (under 0.002 cents), and synthetic takes with exact ground truth check the accuracy. On the Athena cluster an 8-minute take goes from 6.58~s serially to 585~ms on 28 cores (11.2$\times$) and 92~ms on an H100 (71.8$\times$). A batch of 96 takes (4 hours of audio) takes 2.0~s on 8 nodes and 4.8~s on one V100. Simple models explain the main limits: wavefront efficiency, launch and dependency latency in GPU DTW, and load imbalance across nodes.
+\end{abstract}
+
+\begin{IEEEkeywords}
+pitch tracking, dynamic time warping, PSOLA, wavefront parallelism, OpenMP, CUDA, MPI
+\end{IEEEkeywords}
+
+\section{Introduction}
+I make chordal vocal harmonies, the stacked block-chord backing vocals heard in a lot of R\&B and pop choruses. For one chorus I sing several harmony takes over my lead vocal, and every take has to be lined up with the lead and tuned to its note before the stack sounds clean. My pipeline does three things to each take: it tracks the pitch of the take with YIN~\cite{decheveigne2002}, aligns the take to the lead with dynamic time warping (DTW)~\cite{sakoe1978} on MFCC-style features~\cite{davis1980}, and pitch-corrects the take with TD-PSOLA~\cite{moulines1990}. My original version was a Python script that ran every step serially, so each change meant waiting for the whole batch again.
+
+This project rebuilds those three stages in C++ and parallelizes them at three levels: OpenMP inside a CPU node, CUDA on one GPU, and MPI across nodes and GPUs for a batch of takes. The stages are a good mix for a parallel computing study because each one has a different kind of parallelism. YIN and the features are independent per frame, DTW is a dynamic program whose cells depend on their neighbors, so only a wavefront of cells can run at once, and PSOLA is an overlap-add whose natural form has write conflicts. My contributions are:
+\begin{itemize}
+\item an optimized serial C++ baseline and OpenMP, CUDA, MPI+OpenMP, and MPI+CUDA versions of the whole pipeline,
+\item a tiled wavefront DTW for the CPU and for the GPU (shared memory, one block per tile), compared against a one-launch-per-diagonal GPU version,
+\item bit-for-bit verification against the serial code for every stage, plus accuracy checks against exact ground truth from a synthetic data generator,
+\item a performance study on Athena: OpenMP strong scaling on 28 cores, two GPU generations (V100 and H100, plus my desktop RTX 3060), MPI strong and weak scaling up to 8 nodes, three load-balancing schedules, and multi-GPU runs, with each result compared to a simple model.
+\end{itemize}
+
+\section{Background}
+\subsection{YIN pitch tracking}
+YIN~\cite{decheveigne2002} estimates the period of each frame from the difference function
+\begin{equation}
+d_k(\tau)=\sum_{j=0}^{W-1}\bigl(x_{s_k+j}-x_{s_k+j+\tau}\bigr)^2,\quad 1\le\tau\le\tau_{\max},
+\end{equation}
+where $s_k=k\cdot h$ is the start of frame $k$. It normalizes $d$ by its running mean, takes the first dip below a threshold, and refines it with parabolic interpolation. I use $W=1024$, hop $h=256$, $\tau_{\max}=882$ (50~Hz at 44.1~kHz) and a threshold of 0.15. Expanding the square gives $d(\tau)=e_0+e_\tau-2r(\tau)$, where $e$ are window energies (from a prefix sum of $x^2$) and $r$ is a cross-correlation, which can be computed with an FFT~\cite{cooley1965}. The direct form costs $W\tau_{\max}\approx9.0\times10^5$ multiply-adds per frame, and the FFT form costs two 2048-point transforms.
+
+\subsection{Features and DTW}
+Each file is cut into 2048-sample Hann-windowed frames with a 1024-sample hop. Each frame gives 12 cepstral coefficients from a 26-band mel filterbank plus log energy~\cite{davis1980}, and each dimension is z-normalized over the file. DTW fills the accumulated cost matrix
+\begin{equation}
+D_{i,j}=\lVert a_i-b_j\rVert+\min\bigl(D_{i-1,j-1},D_{i-1,j},D_{i,j-1}\bigr)
+\end{equation}
+for an $n\times m$ grid and then backtracks from $(n-1,m-1)$ to $(0,0)$ for the warping path~\cite{sakoe1978,muller2015}. Cell $(i,j)$ depends on three neighbors, so all cells with the same $i+j$ (one anti-diagonal) are independent.
+
+\subsection{TD-PSOLA}
+PSOLA~\cite{moulines1990} places analysis marks one period apart through voiced audio, cuts a two-period grain with a triangular (Bartlett) window around each mark, and adds the grains back at synthesis marks spaced by the target period. Here the target is the nearest equal-tempered semitone of the tracked pitch. Each output sample is the weighted sum of the two or three grains that overlap it, divided by the sum of their window weights.
+
+\section{Data and Serial Baseline}
+\subsection{Synthetic takes with ground truth}
+\label{sec:data}
+To measure accuracy as well as speed, I wrote a generator (\texttt{gen\_data}) that synthesizes sung takes. A lead melody is a random walk through a C\# minor scale in phrases of 4 to 8 notes (0.25 to 0.7~s each). Every harmony take sings the same words a fixed interval away. The voice is a sum of harmonics with a $1/h$ source shaped by the formants of four vowels, with a 5.5~Hz vibrato of $\pm$12 cents, short glides between connected notes, a detune of up to $\pm$30 cents per note, and every note boundary moved by up to $\pm$40~ms. Because everything is synthesized, the true pitch at every frame, the intended note, and the true take-to-lead time map are known exactly and written next to the audio. Three data sets are used: \texttt{test} (one 20~s song with two takes, included in the submission), \texttt{sizes} (one take each of 15~s, 1, 4 and 8~min), and \texttt{batch} (12 songs $\times$ 8 takes of 1 to 4~min, 96 takes and 4.0~h of audio in total).
+
+Table~\ref{tab:sizes} shows the problem size of each stage for an 8-minute take. DTW stores the full cost matrix for the backtrack, which is 1.7~GB in single precision.
+
+\begin{table}[t]
+\caption{Problem size of each stage for one 8-minute take}
+\label{tab:sizes}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|r|r|}
+\hline
+\textbf{Stage} & \textbf{Parallel units} & \textbf{Work} \\
+\hline
+YIN (direct) & 82,688 frames & $7.5\times10^{10}$ multiply-adds \\
+YIN (FFT) & 82,688 frames & 165,376 FFTs (2048 points) \\
+Features & 2 $\times$ 20,672 frames & 41,344 real FFTs + mel/DCT \\
+DTW & $4.27\times10^8$ cells & 1.7 GB cost matrix \\
+PSOLA & 21.2 M samples & 2--3 grains per sample \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Serial baseline}
+The proposal planned to compare against my Python pipeline. The rubric asks for an optimized serial baseline, and a Python script calling libraries would make every speedup look larger than it is, so the baseline is serial C++ compiled with \texttt{-O3 -march=native}, using the same algorithms as the parallel versions. Its optimizations are: the direct YIN loop is ordered $j$-outer, $\tau$-inner so the compiler vectorizes over $\tau$ while each $d(\tau)$ is still summed in the textbook order. The FFT version packs the two real signals of a frame into one complex FFT. The feature stage transforms two frames per complex FFT and only visits the nonzero bins of each mel band. DTW fills the matrix row by row (unit stride), and the matrix is not zero-filled first because every cell is written before it is read. Window tables and FFT plans are built once. All code is compiled without fused multiply-add (\texttt{-ffp-contract=off} for g++, \texttt{-fmad=false} for nvcc), so the CPU and GPU round every operation the same way and the results can be compared bit for bit. This costs a little speed and is the price of exact verification.
+
+\section{Parallel Design}
+\subsection{Work, span, and expected speedup}
+\label{sec:theory}
+\textbf{YIN and features.} Frames are independent, so the work is $F$ times the per-frame cost and the span is one frame. With $F=82{,}688$ frames and at most 28 cores, there is far more parallelism than hardware. A frame's working set (a 1907-sample segment, or a 16~KB FFT buffer) fits in the L1/L2 cache, so in roofline terms~\cite{williams2009} both stages should be compute bound and scale close to linearly. The only serial parts are copying the padded signal and the prefix sum of $x^2$, both $O(N)$ and cheap next to $O(FW\tau_{\max})$ or $O(F\,n\log n)$.
+
+\textbf{DTW.} The work is $nm$ cells and the span is $n+m-1$ anti-diagonals, so the average parallelism is $nm/(n+m-1)\approx n/2=10{,}336$ for the 8-minute take. A cell-level wavefront needs a barrier per anti-diagonal (41,343 of them) and walks memory with stride $m-1$, so I tile the matrix into $B\times B$ blocks. Tile $(r,c)$ depends only on tiles $(r-1,c)$, $(r,c-1)$ and $(r-1,c-1)$, so all tiles on one tile anti-diagonal can run at once, and inside a tile the cells are filled row by row with good locality. With $K=\lceil n/B\rceil$ tiles per side and $P$ threads, anti-diagonal $d$ has $L_d=\min(d+1,2K-1-d)$ tiles and takes $\lceil L_d/P\rceil$ rounds, so the best possible efficiency is
+\begin{equation}
+E(B,P)=\frac{K^2}{P\sum_{d=0}^{2K-2}\lceil L_d/P\rceil}.
+\label{eq:wave}
+\end{equation}
+For $n=20{,}672$ and $P=28$, $E=0.98$, 0.96, 0.92, 0.85, 0.74 and 0.57 for $B=16$, 32, 64, 128, 256 and 512. Small tiles keep the threads busy at the start and end of the wavefront but need $2K-1$ barriers, and large tiles need few barriers but leave threads idle. A middle size should be best. DTW does about 42 flops per cell and writes 4 bytes per cell, so for the full matrix it also streams 1.7~GB to memory, and with many threads it can become limited by memory bandwidth.
+
+\textbf{PSOLA.} The work is $O(N)$ with 2 to 3 grains per output sample. Placing the marks is a short sequential scan (one step per pitch period, about $10^5$ steps for 8 minutes), which stays serial.
+
+\textbf{Amdahl's law.} If a fraction $f$ of the serial time cannot be parallelized, $S(P)\le 1/(f+(1-f)/P)$~\cite{amdahl1967}. Section~\ref{sec:results} estimates $f$ from the measured stage times.
+
+\subsection{OpenMP (one node)}
+\textbf{Decomposition and mapping.} The CPU version uses OpenMP~\cite{openmp}. YIN and the features split the frames into equal contiguous chunks (\texttt{schedule(static)}), since every frame costs the same. DTW uses the tiled wavefront above: one \texttt{omp for} per tile anti-diagonal with \texttt{schedule(dynamic,1)}, because tiles at the matrix edge are smaller. PSOLA splits the output samples statically. Threads are pinned with \texttt{OMP\_PROC\_BIND=close} and \texttt{OMP\_PLACES=cores}.
+
+\textbf{Synchronization and communication.} The implicit barrier at the end of each tile anti-diagonal is the only synchronization in DTW. The other stages have none, because each thread writes only its own frames or samples.
+
+\textbf{Locality.} Each thread keeps its own FFT and difference buffers, allocated once per parallel region. The DTW matrix is allocated without being zero-filled, so each page is first touched by the thread that computes its tile. On a two-socket node this spreads the 1.7~GB over both memory controllers. In my first version one thread zero-filled the whole matrix, which was a serial step that also put every page on one socket.
+
+\textbf{PSOLA: scatter versus gather.} The serial code scatters each grain into the output, so two grains can write the same sample. Parallelizing the scatter would need atomics (whose order changes the rounding) or per-thread copies of the output plus a reduction ($P\times N$ memory). I chose a gather instead: each output sample finds the grains that cover it with a binary search over the synthesis marks and sums them in the same order as the serial code. It has no conflicts and is deterministic, but each sample pays a $\log G$ search, so on one thread it is slower than the serial scatter.
+
+\textbf{Alternatives.} A cell-level anti-diagonal wavefront was rejected for the barrier count and the strided access above. I also considered parallelizing over takes inside a node, which is simpler, but a single long take would then use one core. That form of parallelism is used across ranks instead (Section~\ref{sec:mpi}).
+
+\subsection{CUDA (one GPU)}
+\textbf{YIN, direct.} One block of 128 threads per frame. The block copies its 1907-sample segment into shared memory, and the threads split the 882 lags. In the inner loop all threads read the same \texttt{seg[j]} (a broadcast) and consecutive \texttt{seg[j+$\tau$]}, so there are no bank conflicts. One thread then runs the threshold search, which uses a running sum in the same order as the CPU, so the result is bit-identical to the serial code.
+
+\textbf{YIN, FFT.} Frames are processed in chunks of 4096. A fill kernel builds the window and the extended segment of every frame, two batched cuFFT~\cite{cufft} real-to-complex transforms and a conjugate-multiply kernel form the cross-spectrum, one batched complex-to-real transform gives $r(\tau)$, and a final kernel (one block per frame) applies the energies and the threshold search. The prefix sum of $x^2$ is a Thrust scan in double precision.
+
+\textbf{Features.} A fill kernel windows the frames, a batched cuFFT computes the spectra, and one block per frame applies the sparse mel filterbank, the log and the DCT. The z-normalization runs on the host, as in the CPU version.
+
+\textbf{DTW, naive.} One kernel launch per cell anti-diagonal and one thread per cell. It is simple and correct but needs $n+m-1$ launches (41,343 for 8 minutes), so launch overhead should dominate.
+
+\textbf{DTW, tiled.} Earlier GPU work on DTW mostly runs many small, independent DTW problems at once~\cite{sart2010}. Here a single large DTW has to be split, so I use the wavefront. One launch per tile anti-diagonal, one block per tile, and $T$ threads per block (one per tile row, $T=16$, 32 or 64). The block loads the lead features of its columns and the boundary row and column from the neighboring tiles, then runs a $2T-1$ step wavefront inside the tile in shared memory with a \texttt{\_\_syncthreads()} per step. Each finished tile is written back with coalesced stores. This needs $2K-1$ launches instead of $n+m-1$ (1,291 for $T=32$). Inside a tile only $T^2$ of the $T(2T-1)$ thread steps do useful work, about 50\%. A tile anti-diagonal has at most $K=646$ blocks of one warp each, which is too few to fill a large GPU, so I expect DTW to be limited by latency, not by throughput. Each launch costs a fixed time, and the $2K-1$ launches of $2T-1$ dependent steps each add up to about $2(n+m)$ steps for any $T$, so a simple model is
+\begin{equation}
+t_{\mathrm{DTW}}\approx(2K-1)\,t_{\mathrm{launch}}+(n+m)\,t_{\mathrm{crit}},
+\label{eq:gpudtw}
+\end{equation}
+where $t_{\mathrm{crit}}$ is the time per frame of this dependent chain, which also absorbs the backtrack (another $n+m$ dependent steps).
+
+\textbf{Backtrack and PSOLA.} The backtrack runs on the device in one thread, so only the path (about $n+m$ pairs), not the 1.7~GB matrix, is copied back. PSOLA uses one thread per output sample with the same gather as the OpenMP version. Device memory is reused through a small caching allocator, and cuFFT plans are cached, so after the warm-up run no \texttt{cudaMalloc} or plan creation happens inside the timed region.
+
+\subsection{MPI (many takes, many nodes)}
+\label{sec:mpi}
+\textbf{Decomposition.} Takes are independent, so a batch is split by take over MPI~\cite{mpi40} ranks. Every rank reads the same manifest and computes the same assignment, so no messages are needed to hand out work. Each rank then runs the OpenMP or CUDA pipeline on its own takes. In MPI+CUDA runs there is one rank per GPU, and each rank selects GPU (local rank mod GPU count).
+
+\textbf{Load balance.} The takes have different lengths, and DTW grows with the product of take and lead length, so I estimate the cost of a take as $c=t_{\mathrm{take}}(1+t_{\mathrm{lead}}/20)$ in seconds of audio. I compare three schedules: \emph{block} (contiguous runs of the manifest), \emph{cyclic} (round robin), and \emph{LPT} (longest estimated cost first, each to the least loaded rank). LPT is within $4/3-1/(3P)$ of the optimal makespan~\cite{graham1969}. For the 96-take batch the total cost is 144,000 units and the largest take costs 3,120, so no schedule can beat a speedup of $144{,}000/3{,}120=46$ ranks over one rank, and 32 ranks (8 nodes) is still below that limit.
+
+\textbf{Communication and synchronization.} A timed run is a barrier, the local work, a second barrier, one \texttt{MPI\_Gather} of 7 doubles per rank (busy time, stage times, I/O time, failures), and two \texttt{MPI\_Reduce} calls. That is $O(P)$ bytes per run, so communication is negligible, and the wall time is set by the most loaded rank. Each rank reads its own audio from the shared file system, and this I/O time is measured separately. I report the load imbalance $\max_r t_r/\mathrm{mean}_r\,t_r$ of the rank busy times.
+
+\textbf{Hybrid split.} On one 28-core node I compare ranks $\times$ threads of $1\times28$, $2\times14$, $4\times7$, $7\times4$, $14\times2$ and $28\times1$. More ranks avoid the OpenMP inefficiencies of DTW and PSOLA, but give each rank less memory bandwidth and fewer, larger units to balance.
+
+\subsection{Verification}
+Every parallel version is checked against the serial code on the same input (\texttt{--verify}): the number of bit-identical pitch values, voicing mismatches, and the largest pitch difference in cents; the largest feature difference; whether DTW on identical features gives a bit-identical cost and path; the agreement of the warping paths; and whether PSOLA on identical input gives bit-identical audio. Checking DTW and PSOLA on identical inputs separates their own errors from small differences passed down from cuFFT. With \texttt{--truth} the program also reports raw pitch accuracy within 50 cents (RPA)~\cite{salamon2014}, voicing recall and false alarms, the mean alignment error against the true time map, and the mean error from the intended note before and after correction. The output is re-tracked with the serial YIN for the last check.
+
+\section{Experimental Setup}
+\label{sec:setup}
+Table~\ref{tab:platforms} lists the machines. On Athena every run is a Slurm job (\texttt{scripts/athena}). The CPU nodes have 128 cores (two 64-core AMD EPYC sockets, no SMT). During my runs more than half of the CPU partition was drained and no node was completely free, so instead of whole nodes each job asked for 28 physical cores (\texttt{--cpus-per-task=28 --hint=nomultithread}) and 4 to 22~GB of memory, and it shared its nodes with other users' jobs. ``One node'' below means 28 cores of one node. The GPU jobs used one V100S or one H100. The A100 jobs never started because the A100 nodes were drained or reserved, and the multi-node V100 jobs, which need two or three of the three V100 nodes at once, were still waiting at the time of writing. My desktop is included as an extra data point.
+
+Each configuration runs once untimed (to load libraries, build FFT plans, and fill the caching allocator) and then three timed times (five on the desktop). I report the median and show the standard deviation as error bars where it is visible. Single-take times cover the four stages, including host-device copies, but not reading the WAV files. Batch times are the wall time between two barriers and include reading the audio from the shared home file system.
+
+\begin{table*}[t]
+\caption{Machines used}
+\label{tab:platforms}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Machine} & \textbf{Hardware} & \textbf{Software} \\
+\hline
+Athena CPU & 2$\times$ EPYC 7713 or 7742 (64 cores each) & g++ 14, Open MPI 4.1.8 \\
+Athena V100 & Tesla V100S PCIe 32 GB, EPYC 7742 host & CUDA 12.9, g++ 10.5 \\
+Athena H100 & H100 80 GB HBM3, Xeon 8462Y+ host & CUDA 13.2, g++ 10.5 \\
+Desktop & Ryzen 7 5800X (8 cores), RTX 3060 12 GB & g++ 16, CUDA 11.8 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{Results}
+\label{sec:results}
+\subsection{Correctness and accuracy}
+Table~\ref{tab:verify} summarizes the 20 verification runs on Athena (the test song with both OpenMP versions, all 16 CUDA variants on the V100 and the H100, and two smoke tests) and the 10 on the desktop. Everything that is designed to be exact is exact: OpenMP matches the serial code bit for bit in every stage, direct YIN on the GPU gives bit-identical pitch in all 3,446 frames, and DTW and PSOLA give a bit-identical cost, path, and audio on identical inputs on all three GPUs. The only differences come from cuFFT, which rounds differently from my FFT. The features differ by at most $2.7\times10^{-5}$ (in units of standard deviations), FFT-based YIN on the GPU differs by at most 0.0014 cents, and there are no voicing differences. The warping paths still agree 100\%. The 96-take batch gives the same total DTW cost (the checksum) with every CPU configuration and with every GPU configuration.
+
+\begin{table}[t]
+\caption{Verification against the serial code (20 s test song)}
+\label{tab:verify}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Version} & \textbf{Same f0} & \textbf{Max f0 diff.} & \textbf{DTW} & \textbf{PSOLA} \\
+\hline
+OpenMP (both YIN) & 3446/3446 & 0 & exact & exact \\
+CUDA direct YIN & 3446/3446 & 0 & exact & exact \\
+CUDA FFT YIN, V100 & 2218/3446 & 0.0010 cents & exact & exact \\
+CUDA FFT YIN, H100 & 2090/3446 & 0.0010 cents & exact & exact \\
+CUDA FFT YIN, 3060 & 2057/3446 & 0.0014 cents & exact & exact \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:accuracy} compares the output with the ground truth. The pitch tracker finds the right pitch (within 50 cents) and the right voicing in every scored frame. Pitch correction brings the mean error from the intended note down from 14 to 16 cents to about 3 cents, which is in the range of my real takes (1 to 9 cents). The median alignment error is 8 to 13~ms, which is about the resolution of the 23~ms feature hop. The mean is larger on two songs because unconstrained DTW sometimes slips onto a similar-sounding phrase. In the 4-minute song it follows the wrong phrase between 80 and 150~s, up to 8~s away, and then recovers (there is one more short slip of up to 1.4~s near 180~s). My synthetic singer only has four vowels and repeats rhythms, so some phrases look identical to the features. A global path constraint (a Sakoe-Chiba band~\cite{sakoe1978}) is the standard fix, and it would also cut the DTW work from $nm$ to about $n(2w+1)$ cells. All parallel versions reproduce the serial path exactly, so this is a property of the algorithm, not of the parallelization.
+
+\begin{table*}[t]
+\caption{Accuracy against the ground truth (serial code on the desktop, \texttt{results/accuracy\_local.log}; parallel versions give the same values, and the Athena runs give the same means except 20~ms for 8~min)}
+\label{tab:accuracy}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+ & \textbf{15 s} & \textbf{20 s} & \textbf{1 min} & \textbf{4 min} & \textbf{8 min} \\
+\hline
+RPA / voicing recall & 1.00 / 1.00 & 1.00 / 1.00 & 1.00 / 1.00 & 1.00 / 1.00 & 1.00 / 1.00 \\
+Align. median (ms) & 12.4 & 7.7 & 9.5 & 13.2 & 9.4 \\
+Within 50 ms & 77\% & 98\% & 98\% & 73\% & 96\% \\
+Align. mean (ms) & 86 & 12 & 13 & 1264 & 21 \\
+Cents before $\to$ after & 14.89$\to$3.79 & 14.23$\to$3.00 & 15.74$\to$3.02 & 15.71$\to$2.69 & 15.82$\to$3.45 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Serial baseline}
+Fig.~\ref{fig:serial} shows the serial time per stage. An 8-minute take takes 6.58~s with FFT-based YIN: DTW is 55\% of the time and YIN 37\%, so these are the two stages that matter. The time grows a little faster than linearly with length because DTW is quadratic. Direct YIN takes 5.27~s instead of 2.45~s. Table~\ref{tab:sizes} predicts about 11 times fewer flops for the FFT version, but the gap is only 2.15$\times$ because the direct loop is vectorized 8 floats wide with AVX2 and stays in the L1 cache. Even serially the pipeline runs 73 times faster than real time, which already beats my original Python script by a lot. The parallel versions are measured against this baseline.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\columnwidth]{serial_breakdown.pdf}}
+\caption{Serial time per stage on one Athena core (EPYC 7713), FFT-based YIN.}
+\label{fig:serial}
+\end{figure}
+
+\subsection{OpenMP on one node}
+Fig.~\ref{fig:omp} shows the strong scaling of the whole pipeline. With 28 threads the 8-minute take takes 585~ms, a speedup of 11.2 and an efficiency of 0.40. The 1-minute take reaches 12.9. On one thread the OpenMP version is 3\% slower than the serial code, almost all of it from the PSOLA gather (440 vs.\ 136~ms, Fig.~\ref{fig:stages}). The gather then scales 10.3$\times$ from 1 to 28 threads, but its net speedup over the serial scatter is only 3.2. This is the cost of avoiding write conflicts that I expected in Section~\ref{sec:theory}, and PSOLA is only 7\% of the parallel time.
+
+\begin{figure*}[t]
+\centerline{\includegraphics[width=\textwidth]{omp_scaling.pdf}}
+\caption{OpenMP strong scaling on 28 cores of one Athena node, relative to the serial code (FFT-based YIN). Medians of three runs; the median standard deviation is 1.3\% of the time.}
+\label{fig:omp}
+\end{figure*}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\columnwidth]{omp_stages.pdf}}
+\caption{Speedup of each stage over the serial code for the 8-minute take.}
+\label{fig:stages}
+\end{figure}
+
+YIN and the features are independent per frame, so they should scale almost perfectly. They reach 11.3$\times$ and 13.8$\times$, but direct YIN reaches 17.9$\times$. Fitting Amdahl's law $T(p)=s+w/p$ to all thread counts gives a non-parallel part $s$ of 71~ms for direct YIN but 175~ms for FFT YIN, and 433~ms (6.4\% of the time) for the whole pipeline, which would cap the speedup near 16. Part of $s$ is the truly serial padding and prefix sum. The fit errors reach 13--19\%, though, so some of the loss grows with $p$ instead of being a fixed serial part. The FFT version reads and writes a 16~KB buffer per frame and gains less from more cores than the compute-bound direct loop does. Our cores also share L3 cache and memory bandwidth with other users' jobs, which I could not avoid on the shared nodes.
+
+DTW scales 12$\times$ on 28 threads. The wavefront model, Eq.~(\ref{eq:wave}), predicts an efficiency of 0.92 for $B=64$, so the wavefront shape is not the limit. The fit gives a non-parallel part of about 0.2~s. My best explanation is the first-touch page faults of the 1.7~GB matrix (about 417,000 pages), which the Linux kernel handles largely one at a time per process. Reusing the matrix across takes or using huge pages would remove them, but I did not have time to test this. Fig.~\ref{fig:tile} shows the tile sweep, which follows the trade-off from Section~\ref{sec:theory}: $B=16$ needs 2,583 barriers and takes 385~ms, $B=512$ leaves threads idle ($E=0.57$) and takes 357~ms, and $B=64$ is best at 291~ms. On one thread the tiled DTW is 3\% faster than the row-by-row serial loop, because a $64\times64$ tile keeps its rows in cache.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\columnwidth]{omp_tile.pdf}}
+\caption{OpenMP DTW time for the 8-minute take with 28 threads, against the tile size $B$.}
+\label{fig:tile}
+\end{figure}
+
+On my desktop (8 cores) the speedup is 4.8 with 16 threads. Going from 8 to 16 threads adds only 4\% because the second thread on a core shares its floating-point units.
+
+\subsection{One GPU}
+Fig.~\ref{fig:gpu} breaks down the GPU time for the 8-minute take, and Table~\ref{tab:best} compares the best version on each machine. The H100 takes 91.6~ms, 71.8 times faster than the serial code and 6.4 times faster than 28 CPU cores. The V100 takes 111.5~ms (59$\times$). Two design decisions matter most:
+\begin{itemize}
+\item \textbf{Tiled versus naive DTW.} The naive kernel takes 173~ms on the V100 and 151~ms on the H100, which is 4.2 and 3.7~$\mu$s per anti-diagonal, about one kernel launch each. With $T=64$ the tiled kernel needs 64 times fewer launches and takes 33 and 28~ms, 5.3 and 5.4 times faster.
+\item \textbf{FFT versus direct YIN.} With $T=64$, the FFT version takes 24.8 versus 45.4~ms on the V100 and 15.4 versus 21.7~ms on the H100. The direct version is bit-identical to the CPU, so it is a reasonable choice when exact agreement matters more than the 6 to 22~ms it adds to the total.
+\end{itemize}
+
+\begin{figure*}[t]
+\centerline{\includegraphics[width=\textwidth]{gpu_variants.pdf}}
+\caption{Time per stage on one GPU for the 8-minute take: FFT or direct YIN, tiled DTW with $T=16$, 32 or 64 threads per tile, or naive DTW. The RTX 3060 is my desktop GPU.}
+\label{fig:gpu}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Best time for one 8-minute take on each machine}
+\label{tab:best}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|r|r|r|}
+\hline
+\textbf{Version} & \textbf{Time (ms)} & \textbf{Speedup} & \textbf{$\times$ real time} \\
+\hline
+Serial, 1 Athena core & 6580 & 1.0 & 73 \\
+OpenMP, 28 Athena cores & 585 & 11.2 & 820 \\
+CUDA, V100 ($T=64$) & 111 & 59.0 & 4306 \\
+CUDA, H100 ($T=64$) & 92 & 71.8 & 5239 \\
+\hline
+Serial, desktop & 4738 & & 101 \\
+OpenMP, desktop, 16 threads & 989 & & 485 \\
+CUDA, RTX 3060 ($T=32$) & 177 & & 2715 \\
+\hline
+\end{tabular}
+\end{table}
+
+Fitting Eq.~(\ref{eq:gpudtw}) to the nine tiled runs (1, 4 and 8 minutes, $T=16$, 32, 64) gives $t_{\mathrm{launch}}=5.3$~$\mu$s and $t_{\mathrm{crit}}=0.70$~$\mu$s per frame on the V100, and 4.7 and 0.60~$\mu$s on the H100, within 11\% and 17\% of every measurement. The launch cost matches the naive kernel's time per launch, and $t_{\mathrm{crit}}$ is almost the same on both GPUs even though the H100 has far more compute and bandwidth. This confirms that GPU DTW is limited by the latency of its dependent chain, as expected. It is also why DTW gains only 17\% from the V100 to the H100, while YIN gains 61\%. The desktop GPU has about three times the launch cost ($13$~$\mu$s), because Windows adds overhead to every launch, so it gains least from tiling.
+
+The rest of the GPU time is mostly data movement. Host-to-device copies take 29~ms on the V100 and 27~ms on the H100, about 26--29\% of the total. The take is copied three times (for YIN, the features, and PSOLA) from pageable memory at about 12~GB/s. Keeping it on the device and using pinned memory would save about 20~ms. Short takes do not fill the GPU: a 15-second take takes 3.5~ms on the H100, only 27.6 times faster than serial (Fig.~\ref{fig:sizes}), while the speedup grows with length.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\columnwidth]{size_scaling.pdf}}
+\caption{Time per take against take length (log-log). The GPU curves use FFT YIN and tiled DTW with $T=32$.}
+\label{fig:sizes}
+\end{figure}
+
+\subsection{MPI across takes and nodes}
+\textbf{I/O.} In my first batch runs each rank spent about as much time reading WAV files as computing. On one GPU, 8.3~s of the 12.4~s batch was reading. The reader copied each file one byte at a time through a stream iterator. After I changed it to one \texttt{read()} per file, reading dropped to about 2~s per batch summed over all ranks (6~s when 28 ranks read at once), and the one-GPU batch dropped from 12.4 to 4.8~s. All batch results below use the fixed reader.
+
+\textbf{Hybrid split.} Fig.~\ref{fig:hybrid} shows the 96-take batch on one node with different splits of the 28 cores. One rank with 28 threads takes 15.4~s, and 28 ranks with one thread each take 6.2~s, 2.5 times faster. This matches the OpenMP results: inside one take the efficiency at 28 threads is only 0.40, while separate takes need no synchronization at all. The 28 single-thread ranks were busy for 158~s in total, so the batch would take about that long on one core, and pure MPI on one node reaches a speedup of about 25 ($158/6.24$) with an imbalance of 1.10. Larger takes need more memory per rank, so more ranks is not free for long songs.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\columnwidth]{hybrid_split.pdf}}
+\caption{Wall time of the 96-take batch (4.0~h of audio) on 28 cores of one node, for different splits into MPI ranks and OpenMP threads.}
+\label{fig:hybrid}
+\end{figure}
+
+\textbf{Strong scaling and schedules.} Fig.~\ref{fig:strong} uses 4 ranks of 7 threads per node. With LPT the batch takes 7.75~s on one node, 4.21 on two (speedup 1.84, efficiency 0.92), 2.52 on four (3.07, 0.77), and 2.03 on eight (3.82, 0.48). The block schedule is always worst, with an imbalance of up to 2.8 at 8 nodes, because the manifest lists the takes song by song, so a block of takes often contains only the longest songs. Cyclic deals the song lengths out evenly. It is slower than LPT on one node (8.85 vs.\ 7.75~s) but slightly faster on 2 and 4 nodes, and LPT is best again on 8 nodes. LPT's imbalance still grows from 1.06 to 1.62. At 8 nodes each rank has only three takes on average, and one 4-minute take takes about 0.5~s on 7 threads, so one bad decision is a large fraction of the 2~s. My cost model also overestimates long takes: it gives a 4-minute take 13 times the cost of a 1-minute take, but on 7 threads the measured ratio is only 5.4, because DTW (the quadratic part) parallelizes well. Finally, the ranks run on a mix of EPYC 7713 and 7742 nodes that are shared with other users, so equal work does not take equal time. Communication is not a factor: a run sends a few hundred bytes. The busy time summed over ranks also grows from 29 to 40~s from 1 to 8 nodes, so some of the loss is slower ranks, not just imbalance.
+
+\begin{figure*}[t]
+\centerline{\includegraphics[width=\textwidth]{mpi_strong.pdf}}
+\caption{MPI+OpenMP strong scaling of the 96-take batch (4 ranks $\times$ 7 threads per node). (a) Speedup over one node with LPT. (b) Load imbalance, the busiest rank's time divided by the mean.}
+\label{fig:strong}
+\end{figure*}
+
+\textbf{Weak scaling.} Fig.~\ref{fig:weak} keeps 24 takes per node, with the same mix of song lengths at every size. The batch takes 2.57~s on one node, 2.82~s on two, and 2.52~s on four (the 96-take strong run), so the time stays roughly flat, with weak efficiencies of 0.91 and 1.02. This is the behavior Gustafson~\cite{gustafson1988} points out: when the work grows with the machine, the fixed costs stop mattering. Here the only parts that grow with the number of ranks are the gather of a few numbers and the load imbalance. These numbers are noisy on the shared nodes. An earlier run of the same one-node job on a busier node took 3.65~s, and inside a job the first repetition was up to 1.6 times slower, mostly from reading audio files that were not cached yet.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\columnwidth]{mpi_weak.pdf}}
+\caption{Weak scaling with 24 takes per node (4 ranks $\times$ 7 threads per node). Labels give the number of takes and the weak efficiency $T_1/T_N$. Error bars show the standard deviation of the three repetitions.}
+\label{fig:weak}
+\end{figure}
+
+\textbf{MPI+CUDA.} One V100 processes the whole batch in 4.80~s, faster than one CPU node (7.75~s) and close to two. Two V100s take 2.72~s, a speedup of 1.76, about the same as four CPU nodes. Reading the audio is now 26\% of the one-GPU batch, so I/O is the next limit for GPU runs. Overlapping the reading of the next take with the computation of the current one would hide most of it.
+
+\begin{table}[t]
+\caption{The 96-take batch (4.0 h of audio)}
+\label{tab:batch}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|r|r|r|}
+\hline
+\textbf{Configuration} & \textbf{Wall (s)} & \textbf{Imbalance} & \textbf{$\times$ real time} \\
+\hline
+1 node, 1 rank $\times$ 28 threads & 15.39 & 1.00 & 935 \\
+1 node, 4 $\times$ 7 (LPT) & 7.75 & 1.06 & 1859 \\
+1 node, 28 $\times$ 1 (LPT) & 6.24 & 1.10 & 2309 \\
+2 nodes, 8 $\times$ 7 (LPT) & 4.21 & 1.12 & 3423 \\
+4 nodes, 16 $\times$ 7 (cyclic) & 2.35 & 1.29 & 6131 \\
+8 nodes, 32 $\times$ 7 (LPT) & 2.03 & 1.62 & 7105 \\
+1 V100 & 4.80 & 1.00 & 3003 \\
+2 V100 & 2.72 & 1.02 & 5298 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Summary of bottlenecks}
+Each stage's main limit is different, and most match the theory. YIN and the features are close to embarrassingly parallel, but their CPU efficiency is limited by a fixed serial part and by sharing the node. DTW is limited by page faults on the CPU and by the latency of its dependent chain on the GPU. PSOLA pays for its conflict-free gather on the CPU. Transfers are a quarter of the GPU time. In the batch runs, load imbalance on many nodes and file reading on the GPU are the limits. Because whole takes are independent, splitting work across takes (MPI ranks) scales much better than splitting one take across threads, and the best CPU configuration used single-thread ranks.
+
+\subsection{Limitations}
+The CPU nodes were shared with other jobs and mixed two CPU models, which adds noise (I report medians of three runs) and probably lowers the efficiency at high core counts. The A100 and multi-node GPU runs did not get scheduled. The data is synthetic. It gives exact ground truth, but real vocals with lyrics would have more distinctive features for DTW. The DTW keeps the full $n\times m$ matrix (1.7~GB for 8 minutes), which limits the take length on smaller GPUs, and the lead's features are recomputed for every take of the same song.
+
+\section{Changes From the Proposal}
+\begin{itemize}
+\item \textbf{Baseline:} serial C++ instead of the Python pipeline, for a fair optimized baseline (Section~III-B).
+\item \textbf{Data:} MedleyDB~\cite{bittner2014} has pitch annotations for single stems but no harmony takes with a known time map to a lead, and access has to be requested. The synthetic generator gives exact ground truth for pitch, timing, and intended notes, and any amount of data. My own recordings are personal and are not part of the submission.
+\item \textbf{Scope:} as planned, the chord detection and voicing search steps were optional, and they are not implemented. They also take very little time (about 50 syllables per chorus). So the warp-reduction voicing DP is not part of this project, and the tiled wavefront DTW is the main new technique.
+\item \textbf{Pitch tracker and target:} plain YIN instead of pYIN, because the HMM in pYIN is a short sequential pass and the difference function is the heavy part. Without the voicing step, the PSOLA target is the nearest semitone (hard tuning), which also flattens vibrato.
+\item \textbf{CUDA streams:} the plan was to run the takes of a chorus as concurrent streams. Instead, the batch is split over GPUs with MPI, and one long take already gives each kernel thousands of blocks, except DTW (Section~\ref{sec:results}).
+\item \textbf{Machines:} maple was optional and was not used, because Athena has newer GPUs and maple is a shared login machine. My RTX 3060 desktop is included as an extra data point.
+\end{itemize}
+
+\section{Conclusion}
+I parallelized the three heavy stages of my vocal harmony pipeline (YIN pitch tracking, DTW alignment, and PSOLA pitch correction) with OpenMP, CUDA, and MPI, and checked every version bit for bit against an optimized serial baseline. For one 8-minute take, 28 CPU cores give an 11.2$\times$ speedup and an H100 gives 71.8$\times$ (92~ms, over 5,000 times faster than real time). For a batch of 96 takes (4 hours of audio), MPI brings the time from 15.4~s with OpenMP alone on one node to 2.0~s on 8 nodes, and one V100 processes it in 4.8~s.
+
+The main lessons are about where each kind of parallelism works. Independent frames scale well on GPUs but are held back on shared CPU nodes by serial setup and memory effects. A wavefront like DTW needs tiling: on the GPU it is still latency bound, as the fitted model shows, but tiling makes it five times faster than one launch per anti-diagonal. Independent takes are the easiest parallelism of all, so MPI across takes beats OpenMP inside a take, and what limits it is load balance, my cost model, and file reading. Several bottlenecks only showed up in the measurements: a serial zero fill of the DTW matrix, a slow WAV reader, and a DTW slip on repetitive phrases. Next steps are a banded DTW (less work and no slips), keeping each take on the GPU with pinned memory, overlapping file reading with computation, and the chord and voicing steps from my original plan, so the whole harmony pipeline can run while I record.
+
+\section*{Reproducibility}
+Source, Makefile, Slurm scripts, the small test input, the raw Athena logs, and the scripts that turn them into the tables and figures are in the submission. \texttt{make test} builds the CPU program and checks it on the test input. \texttt{scripts/athena/submit\_all.sh} submits every experiment. Every job loads its modules through \texttt{scripts/setup\_env.sh} (\texttt{gcc/10.5.0} where available, \texttt{mpi/openmpi-4.1.8} on CPU nodes and 4.1.6 on GPU nodes, and \texttt{cuda}), and every log records the host, compiler, and GPU it actually used.
+
+\begin{thebibliography}{00}
+\bibitem{decheveigne2002} A. de Cheveign\'e and H. Kawahara, ``YIN, a fundamental frequency estimator for speech and music,'' \emph{J. Acoust. Soc. Am.}, vol. 111, no. 4, pp. 1917--1930, 2002.
+\bibitem{sakoe1978} H. Sakoe and S. Chiba, ``Dynamic programming algorithm optimization for spoken word recognition,'' \emph{IEEE Trans. Acoust., Speech, Signal Process.}, vol. 26, no. 1, pp. 43--49, 1978.
+\bibitem{davis1980} S. Davis and P. Mermelstein, ``Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences,'' \emph{IEEE Trans. Acoust., Speech, Signal Process.}, vol. 28, no. 4, pp. 357--366, 1980.
+\bibitem{moulines1990} E. Moulines and F. Charpentier, ``Pitch-synchronous waveform processing techniques for text-to-speech synthesis using diphones,'' \emph{Speech Communication}, vol. 9, no. 5--6, pp. 453--467, 1990.
+\bibitem{cooley1965} J. W. Cooley and J. W. Tukey, ``An algorithm for the machine calculation of complex Fourier series,'' \emph{Math. Comput.}, vol. 19, no. 90, pp. 297--301, 1965.
+\bibitem{muller2015} M. M\"uller, \emph{Fundamentals of Music Processing}. Cham, Switzerland: Springer, 2015.
+\bibitem{amdahl1967} G. M. Amdahl, ``Validity of the single processor approach to achieving large scale computing capabilities,'' in \emph{Proc. AFIPS Spring Joint Computer Conf.}, 1967, pp. 483--485.
+\bibitem{gustafson1988} J. L. Gustafson, ``Reevaluating Amdahl's law,'' \emph{Commun. ACM}, vol. 31, no. 5, pp. 532--533, 1988.
+\bibitem{graham1969} R. L. Graham, ``Bounds on multiprocessing timing anomalies,'' \emph{SIAM J. Appl. Math.}, vol. 17, no. 2, pp. 416--429, 1969.
+\bibitem{williams2009} S. Williams, A. Waterman, and D. Patterson, ``Roofline: An insightful visual performance model for multicore architectures,'' \emph{Commun. ACM}, vol. 52, no. 4, pp. 65--76, 2009.
+\bibitem{sart2010} D. Sart, A. Mueen, W. Najjar, E. Keogh, and V. Niennattrakul, ``Accelerating dynamic time warping subsequence search with GPUs and FPGAs,'' in \emph{Proc. IEEE Int. Conf. Data Mining (ICDM)}, 2010, pp. 1001--1006.
+\bibitem{cufft} NVIDIA, ``cuFFT library user's guide,'' \url{https://docs.nvidia.com/cuda/cufft/}, accessed Nov. 2026.
+\bibitem{openmp} OpenMP Architecture Review Board, ``OpenMP application programming interface, version 5.2,'' 2021.
+\bibitem{mpi40} Message Passing Interface Forum, ``MPI: A message-passing interface standard, version 4.0,'' 2021.
+\bibitem{salamon2014} J. Salamon, E. G\'omez, D. P. W. Ellis, and G. Richard, ``Melody extraction from polyphonic music signals: Approaches, applications, and challenges,'' \emph{IEEE Signal Process. Mag.}, vol. 31, no. 2, pp. 118--134, 2014.
+\bibitem{bittner2014} R. Bittner, J. Salamon, M. Tierney, M. Mauch, C. Cannam, and J. P. Bello, ``MedleyDB: A multitrack dataset for annotation-intensive MIR research,'' in \emph{Proc. Int. Society for Music Information Retrieval Conf. (ISMIR)}, 2014, pp. 155--160.
+\end{thebibliography}
+
+\end{document}

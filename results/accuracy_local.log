@@ -1,0 +1,21 @@
+# accuracy of the serial code against ground truth (desktop, 2026-11-22), same build as the zip
+RUN take=data/test/song_01/take_01.wav
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00 align_median_ms=7.66 align_within50=0.9779
+RUN take=data/sizes/song_01/take_01.wav
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=86.31 cents_before=14.89 cents_after=3.79 align_median_ms=12.38 align_within50=0.7674
+RUN take=data/sizes/song_02/take_01.wav
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=13.23 cents_before=15.74 cents_after=3.02 align_median_ms=9.49 align_within50=0.9795
+RUN take=data/sizes/song_03/take_01.wav
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=1263.97 cents_before=15.71 cents_after=2.69 align_median_ms=13.19 align_within50=0.7309
+RUN take=data/sizes/song_04/take_01.wav
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+CHECK voiced_frames=66598 dtw_cost=46013.253906 path_len=21240 out_rms=0.182264
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=20.87 cents_before=15.82 cents_after=3.45 align_median_ms=9.41 align_within50=0.9601

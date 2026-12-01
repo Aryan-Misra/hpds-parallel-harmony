@@ -1,0 +1,515 @@
+ENV host=PC cpus=16 gpu=NVIDIA GeForce RTX 3060
+BUILD OK targets=local job=local nodes=1
+RUN exp=verify machine=desktop impl=omp yin=fft size=20 threads=16
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=16 gpu="-" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+TIME rep=1 yin=16.350 feat=2.488 dtw=1.562 psola=2.600 total=23.001 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=omp yin=fft frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=0.000e+00 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=100.3
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=desktop impl=cuda yin=fft dtw=naive tile=32
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+TIME rep=1 yin=2.555 feat=1.370 dtw=12.219 psola=2.166 total=18.310 h2d=1.735 kernel=14.540 d2h=0.617
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2057 voicing_mismatch=0 f0_max_cents=0.001403 feat_max_abs=2.527e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=181.0
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=desktop impl=cuda yin=fft dtw=tiled tile=16
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+TIME rep=1 yin=2.550 feat=1.480 dtw=1.823 psola=2.475 total=8.329 h2d=1.935 kernel=4.091 d2h=0.723
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2057 voicing_mismatch=0 f0_max_cents=0.001403 feat_max_abs=2.527e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=179.9
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=desktop impl=cuda yin=fft dtw=tiled tile=32
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+TIME rep=1 yin=2.563 feat=1.502 dtw=1.524 psola=2.229 total=7.818 h2d=1.811 kernel=3.858 d2h=0.689
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2057 voicing_mismatch=0 f0_max_cents=0.001403 feat_max_abs=2.527e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=182.2
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=desktop impl=cuda yin=fft dtw=tiled tile=64
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+TIME rep=1 yin=2.576 feat=1.341 dtw=1.176 psola=2.207 total=7.301 h2d=1.670 kernel=3.511 d2h=0.681
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=fft frames=3446 f0_bit_identical=2057 voicing_mismatch=0 f0_max_cents=0.001403 feat_max_abs=2.527e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=179.6
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=verify machine=desktop impl=omp yin=direct size=20 threads=16
+INFO impl=omp yin=direct dtw=- tile=32 cpu_tile=64 threads=16 gpu="-" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+TIME rep=1 yin=27.404 feat=3.265 dtw=1.911 psola=2.685 total=35.264 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=omp yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=0.000e+00 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=177.8
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=desktop impl=cuda yin=direct dtw=naive tile=32
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+TIME rep=1 yin=6.169 feat=1.967 dtw=23.267 psola=2.496 total=33.900 h2d=2.387 kernel=28.813 d2h=0.951
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.527e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=1429.0
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=desktop impl=cuda yin=direct dtw=tiled tile=16
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+TIME rep=1 yin=6.086 feat=1.361 dtw=1.567 psola=2.293 total=11.306 h2d=1.824 kernel=7.280 d2h=0.611
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.527e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=1405.9
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=desktop impl=cuda yin=direct dtw=tiled tile=32
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+TIME rep=1 yin=6.086 feat=1.786 dtw=1.744 psola=2.365 total=11.982 h2d=2.136 kernel=7.347 d2h=0.825
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.527e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=1404.7
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=gpuverify machine=desktop impl=cuda yin=direct dtw=tiled tile=64
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=20.000 lead_s=20.000 yin_frames=3446 feat_take=862 feat_lead=862 take=data/test/song_01/take_01.wav
+TIME rep=1 yin=6.340 feat=1.826 dtw=1.368 psola=2.355 total=11.889 h2d=2.057 kernel=7.256 d2h=0.807
+CHECK voiced_frames=2696 dtw_cost=1929.256592 path_len=883 out_rms=0.173861
+VERIFY impl=cuda yin=direct frames=3446 f0_bit_identical=3446 voicing_mismatch=0 f0_max_cents=0.000000 feat_max_abs=2.527e-05 dtw_same_input_exact=1 path_agreement=1.0000 psola_same_input_exact=1 psola_max_abs=0.000e+00 serial_ms=1403.4
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=12.19 cents_before=14.23 cents_after=3.00
+RUN exp=serial machine=desktop impl=serial yin=fft song=01 threads=1
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=54.649 feat=8.413 dtw=2.680 psola=4.657 total=70.399 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=64.686 feat=8.761 dtw=2.535 psola=4.660 total=80.643 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=51.190 feat=8.280 dtw=2.551 psola=4.888 total=66.909 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=51.698 feat=9.874 dtw=2.663 psola=5.669 total=69.905 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=65.530 feat=8.870 dtw=2.543 psola=4.644 total=81.588 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=86.31 cents_before=14.89 cents_after=3.79
+RUN exp=omp machine=desktop impl=omp yin=fft song=01 threads=1
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=51.589 feat=8.379 dtw=2.371 psola=7.357 total=69.698 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=51.874 feat=8.250 dtw=2.286 psola=7.502 total=69.913 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=54.220 feat=9.528 dtw=2.330 psola=7.410 total=73.489 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=52.884 feat=8.285 dtw=2.405 psola=7.381 total=70.956 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=51.776 feat=8.544 dtw=2.277 psola=7.353 total=69.950 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=desktop impl=omp yin=fft song=01 threads=2
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=28.707 feat=4.519 dtw=1.613 psola=4.395 total=39.234 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=28.450 feat=4.578 dtw=1.597 psola=4.365 total=38.991 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=28.284 feat=4.638 dtw=1.571 psola=4.667 total=39.159 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=27.236 feat=4.369 dtw=1.505 psola=4.298 total=37.408 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=27.945 feat=4.605 dtw=1.520 psola=4.421 total=38.490 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=desktop impl=omp yin=fft song=01 threads=4
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=15.248 feat=2.539 dtw=1.166 psola=2.568 total=21.521 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=14.866 feat=2.686 dtw=1.190 psola=2.578 total=21.321 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=15.301 feat=2.853 dtw=1.200 psola=2.535 total=21.890 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=15.173 feat=2.491 dtw=1.063 psola=2.668 total=21.395 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=15.422 feat=3.051 dtw=1.099 psola=2.539 total=22.112 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=desktop impl=omp yin=fft song=01 threads=8
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=8 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=13.832 feat=2.122 dtw=0.978 psola=2.335 total=19.267 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=13.587 feat=2.127 dtw=1.101 psola=2.318 total=19.133 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=10.932 feat=2.326 dtw=0.987 psola=3.579 total=17.825 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=13.462 feat=2.787 dtw=1.328 psola=2.659 total=20.236 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=15.255 feat=2.193 dtw=1.100 psola=1.752 total=20.300 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=omp machine=desktop impl=omp yin=fft song=01 threads=16
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=16 gpu="-" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=11.411 feat=2.303 dtw=1.271 psola=2.171 total=17.156 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=11.034 feat=2.291 dtw=1.532 psola=1.862 total=16.718 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=8.531 feat=1.763 dtw=1.452 psola=1.858 total=13.605 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=9.158 feat=2.116 dtw=1.303 psola=2.047 total=14.624 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=8.464 feat=1.812 dtw=1.334 psola=2.068 total=13.679 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=1922 dtw_cost=1406.043335 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=naive tile=32 song=01
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=2.007 feat=1.146 dtw=9.670 psola=1.674 total=14.498 h2d=1.408 kernel=11.425 d2h=0.539
+TIME rep=2 yin=1.990 feat=1.156 dtw=8.534 psola=1.646 total=13.326 h2d=1.433 kernel=10.278 d2h=0.528
+TIME rep=3 yin=2.179 feat=1.121 dtw=8.727 psola=1.814 total=13.842 h2d=1.725 kernel=10.492 d2h=0.507
+TIME rep=4 yin=2.015 feat=1.210 dtw=8.907 psola=1.658 total=13.791 h2d=1.482 kernel=10.673 d2h=0.549
+TIME rep=5 yin=2.135 feat=1.120 dtw=8.758 psola=1.641 total=13.653 h2d=1.504 kernel=10.528 d2h=0.515
+CHECK voiced_frames=1922 dtw_cost=1406.043091 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=16 song=01
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=1.961 feat=1.084 dtw=1.182 psola=1.623 total=5.850 h2d=1.325 kernel=2.916 d2h=0.516
+TIME rep=2 yin=2.053 feat=1.072 dtw=1.134 psola=1.603 total=5.862 h2d=1.400 kernel=2.888 d2h=0.474
+TIME rep=3 yin=1.956 feat=1.040 dtw=1.200 psola=1.579 total=5.775 h2d=1.326 kernel=2.927 d2h=0.488
+TIME rep=4 yin=2.086 feat=1.066 dtw=1.142 psola=1.702 total=5.997 h2d=1.422 kernel=2.877 d2h=0.518
+TIME rep=5 yin=1.954 feat=1.066 dtw=1.144 psola=1.602 total=5.766 h2d=1.335 kernel=2.877 d2h=0.500
+CHECK voiced_frames=1922 dtw_cost=1406.043091 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=32 song=01
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=2.139 feat=1.611 dtw=1.376 psola=1.884 total=7.011 h2d=1.791 kernel=3.019 d2h=0.793
+TIME rep=2 yin=2.359 feat=1.529 dtw=1.385 psola=1.900 total=7.194 h2d=1.751 kernel=3.224 d2h=0.724
+TIME rep=3 yin=2.280 feat=1.536 dtw=1.375 psola=1.869 total=7.059 h2d=1.800 kernel=3.126 d2h=0.702
+TIME rep=4 yin=2.219 feat=1.503 dtw=1.304 psola=1.895 total=6.920 h2d=1.824 kernel=2.908 d2h=0.721
+TIME rep=5 yin=2.245 feat=1.533 dtw=1.375 psola=1.821 total=6.995 h2d=1.869 kernel=3.045 d2h=0.703
+CHECK voiced_frames=1922 dtw_cost=1406.043091 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=64 song=01
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=1.984 feat=1.135 dtw=0.899 psola=1.709 total=5.728 h2d=1.417 kernel=2.647 d2h=0.500
+TIME rep=2 yin=2.083 feat=1.102 dtw=0.891 psola=1.600 total=5.676 h2d=1.476 kernel=2.634 d2h=0.465
+TIME rep=3 yin=1.958 feat=1.036 dtw=0.898 psola=1.691 total=5.583 h2d=1.323 kernel=2.641 d2h=0.556
+TIME rep=4 yin=2.237 feat=1.070 dtw=0.898 psola=1.575 total=5.780 h2d=1.603 kernel=2.634 d2h=0.480
+TIME rep=5 yin=1.973 feat=1.234 dtw=0.911 psola=1.639 total=5.757 h2d=1.396 kernel=2.655 d2h=0.560
+CHECK voiced_frames=1922 dtw_cost=1406.043091 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=naive tile=32 song=01
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=4.730 feat=1.676 dtw=10.843 psola=1.664 total=18.913 h2d=1.740 kernel=15.150 d2h=0.677
+TIME rep=2 yin=4.716 feat=1.169 dtw=14.750 psola=2.026 total=22.661 h2d=1.649 kernel=18.951 d2h=0.740
+TIME rep=3 yin=4.714 feat=1.706 dtw=13.801 psola=1.825 total=22.046 h2d=1.856 kernel=18.112 d2h=0.607
+TIME rep=4 yin=4.695 feat=1.247 dtw=8.925 psola=1.625 total=16.493 h2d=1.565 kernel=13.254 d2h=0.561
+TIME rep=5 yin=4.825 feat=1.137 dtw=12.457 psola=1.728 total=20.146 h2d=1.458 kernel=17.006 d2h=0.538
+CHECK voiced_frames=1922 dtw_cost=1406.043091 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=16 song=01
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=4.675 feat=1.162 dtw=1.484 psola=1.882 total=9.204 h2d=1.528 kernel=5.784 d2h=0.532
+TIME rep=2 yin=4.652 feat=1.450 dtw=1.126 psola=1.617 total=8.845 h2d=1.757 kernel=5.454 d2h=0.484
+TIME rep=3 yin=4.826 feat=1.099 dtw=1.134 psola=1.693 total=8.753 h2d=1.362 kernel=5.735 d2h=0.535
+TIME rep=4 yin=4.966 feat=1.107 dtw=1.289 psola=1.960 total=9.322 h2d=1.799 kernel=5.881 d2h=0.535
+TIME rep=5 yin=4.569 feat=1.133 dtw=1.542 psola=1.741 total=8.985 h2d=1.428 kernel=5.821 d2h=0.565
+CHECK voiced_frames=1922 dtw_cost=1406.043091 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=32 song=01
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=4.673 feat=1.842 dtw=1.377 psola=1.795 total=9.689 h2d=1.821 kernel=5.565 d2h=0.753
+TIME rep=2 yin=4.780 feat=1.516 dtw=1.363 psola=1.811 total=9.491 h2d=1.767 kernel=5.583 d2h=0.745
+TIME rep=3 yin=4.673 feat=1.624 dtw=1.498 psola=1.752 total=9.547 h2d=1.796 kernel=5.731 d2h=0.695
+TIME rep=4 yin=4.758 feat=1.059 dtw=0.971 psola=1.725 total=8.513 h2d=1.455 kernel=5.338 d2h=0.452
+TIME rep=5 yin=4.780 feat=1.046 dtw=0.967 psola=1.564 total=8.358 h2d=1.318 kernel=5.540 d2h=0.484
+CHECK voiced_frames=1922 dtw_cost=1406.043091 path_len=707 out_rms=0.180793
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=64 song=01
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=15.000 lead_s=15.000 yin_frames=2584 feat_take=646 feat_lead=646 take=data/sizes/song_01/take_01.wav
+TIME rep=1 yin=4.541 feat=1.064 dtw=0.910 psola=1.655 total=8.171 h2d=1.312 kernel=5.214 d2h=0.503
+TIME rep=2 yin=4.619 feat=1.055 dtw=0.895 psola=1.554 total=8.123 h2d=1.364 kernel=5.209 d2h=0.496
+TIME rep=3 yin=4.538 feat=1.044 dtw=1.229 psola=1.887 total=8.698 h2d=1.476 kernel=5.506 d2h=0.537
+TIME rep=4 yin=4.540 feat=1.065 dtw=0.902 psola=1.555 total=8.062 h2d=1.330 kernel=5.204 d2h=0.486
+TIME rep=5 yin=4.627 feat=1.077 dtw=0.882 psola=1.583 total=8.169 h2d=1.418 kernel=5.201 d2h=0.510
+CHECK voiced_frames=1922 dtw_cost=1406.043091 path_len=707 out_rms=0.180793
+RUN exp=serial machine=desktop impl=serial yin=fft song=02 threads=1
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=215.805 feat=33.890 dtw=42.050 psola=17.987 total=309.733 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=205.344 feat=33.189 dtw=39.810 psola=17.935 total=296.278 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=212.370 feat=33.095 dtw=40.419 psola=18.394 total=304.279 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=213.605 feat=33.234 dtw=40.205 psola=18.113 total=305.160 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=212.501 feat=33.694 dtw=41.188 psola=19.038 total=306.422 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=13.23 cents_before=15.74 cents_after=3.02
+RUN exp=omp machine=desktop impl=omp yin=fft song=02 threads=1
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=223.798 feat=38.986 dtw=43.377 psola=30.160 total=336.322 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=212.560 feat=33.329 dtw=44.670 psola=30.692 total=321.252 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=209.866 feat=34.859 dtw=43.181 psola=30.348 total=318.256 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=215.416 feat=34.640 dtw=43.071 psola=29.958 total=323.086 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=212.506 feat=33.924 dtw=42.395 psola=30.065 total=318.890 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=desktop impl=omp yin=fft song=02 threads=2
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=113.454 feat=17.252 dtw=24.631 psola=17.639 total=172.975 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=126.982 feat=17.533 dtw=24.214 psola=18.228 total=186.957 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=113.890 feat=17.586 dtw=24.444 psola=17.514 total=173.434 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=121.473 feat=17.335 dtw=25.289 psola=17.931 total=182.030 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=113.773 feat=19.247 dtw=24.992 psola=17.184 total=175.197 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=desktop impl=omp yin=fft song=02 threads=4
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=64.258 feat=9.289 dtw=15.296 psola=10.508 total=99.351 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=61.053 feat=9.582 dtw=15.374 psola=15.439 total=101.448 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=62.243 feat=9.238 dtw=15.499 psola=10.544 total=97.525 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=61.762 feat=9.317 dtw=15.635 psola=10.327 total=97.041 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=62.639 feat=9.159 dtw=15.269 psola=10.380 total=97.446 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=desktop impl=omp yin=fft song=02 threads=8
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=8 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=50.043 feat=8.147 dtw=11.098 psola=9.631 total=78.921 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=44.422 feat=6.534 dtw=10.846 psola=8.341 total=70.144 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=44.764 feat=6.348 dtw=10.927 psola=9.158 total=71.197 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=44.934 feat=5.913 dtw=11.329 psola=8.153 total=70.329 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=45.938 feat=5.790 dtw=10.638 psola=6.886 total=69.253 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=omp machine=desktop impl=omp yin=fft song=02 threads=16
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=16 gpu="-" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=35.200 feat=8.604 dtw=10.874 psola=8.390 total=63.069 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=36.327 feat=5.926 dtw=10.448 psola=6.650 total=59.351 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=35.647 feat=7.784 dtw=12.225 psola=6.345 total=62.002 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=37.475 feat=5.290 dtw=11.811 psola=6.340 total=60.916 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=35.675 feat=6.425 dtw=10.748 psola=6.401 total=59.249 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=naive tile=32 song=02
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=7.802 feat=3.213 dtw=44.400 psola=5.654 total=61.070 h2d=4.447 kernel=51.898 d2h=1.300
+TIME rep=2 yin=8.024 feat=3.234 dtw=36.803 psola=5.469 total=53.532 h2d=4.646 kernel=44.240 d2h=1.254
+TIME rep=3 yin=7.927 feat=3.582 dtw=37.267 psola=5.655 total=54.432 h2d=4.764 kernel=44.741 d2h=1.410
+TIME rep=4 yin=7.974 feat=3.155 dtw=35.667 psola=5.991 total=52.788 h2d=4.698 kernel=43.092 d2h=1.554
+TIME rep=5 yin=8.478 feat=3.209 dtw=44.234 psola=5.300 total=61.221 h2d=4.686 kernel=51.993 d2h=1.249
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=16 song=02
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=7.597 feat=3.746 dtw=4.508 psola=5.499 total=21.350 h2d=4.793 kernel=11.715 d2h=1.462
+TIME rep=2 yin=7.802 feat=3.096 dtw=4.506 psola=5.252 total=20.656 h2d=4.287 kernel=11.854 d2h=1.252
+TIME rep=3 yin=7.574 feat=3.051 dtw=4.380 psola=5.305 total=20.311 h2d=4.124 kernel=11.521 d2h=1.492
+TIME rep=4 yin=7.686 feat=3.090 dtw=4.700 psola=5.199 total=20.675 h2d=4.260 kernel=11.863 d2h=1.298
+TIME rep=5 yin=7.561 feat=3.073 dtw=5.050 psola=5.297 total=20.980 h2d=4.110 kernel=12.202 d2h=1.296
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=32 song=02
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=8.174 feat=3.951 dtw=4.916 psola=6.070 total=23.131 h2d=5.492 kernel=12.327 d2h=1.650
+TIME rep=2 yin=8.015 feat=4.066 dtw=4.688 psola=6.304 total=23.074 h2d=5.792 kernel=11.788 d2h=1.695
+TIME rep=3 yin=8.632 feat=3.764 dtw=3.845 psola=5.496 total=21.738 h2d=5.192 kernel=11.436 d2h=1.540
+TIME rep=4 yin=8.020 feat=3.216 dtw=3.961 psola=5.807 total=21.004 h2d=4.467 kernel=11.453 d2h=1.672
+TIME rep=5 yin=8.152 feat=3.869 dtw=5.439 psola=6.016 total=23.476 h2d=5.582 kernel=12.453 d2h=1.688
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=64 song=02
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=7.383 feat=3.690 dtw=3.423 psola=5.329 total=19.826 h2d=4.524 kernel=10.580 d2h=1.347
+TIME rep=2 yin=7.553 feat=3.126 dtw=3.340 psola=5.268 total=19.287 h2d=4.107 kernel=10.557 d2h=1.356
+TIME rep=3 yin=7.861 feat=3.074 dtw=3.323 psola=5.213 total=19.471 h2d=4.120 kernel=10.769 d2h=1.258
+TIME rep=4 yin=7.588 feat=3.011 dtw=3.498 psola=5.238 total=19.335 h2d=4.078 kernel=10.675 d2h=1.326
+TIME rep=5 yin=7.666 feat=3.101 dtw=3.317 psola=5.261 total=19.345 h2d=4.189 kernel=10.558 d2h=1.381
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=naive tile=32 song=02
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=15.898 feat=3.239 dtw=36.031 psola=5.303 total=60.471 h2d=4.182 kernel=51.698 d2h=1.280
+TIME rep=2 yin=16.133 feat=3.213 dtw=35.981 psola=5.245 total=60.573 h2d=4.440 kernel=51.620 d2h=1.254
+TIME rep=3 yin=16.415 feat=3.145 dtw=36.551 psola=5.312 total=61.423 h2d=4.403 kernel=52.471 d2h=1.278
+TIME rep=4 yin=16.362 feat=2.991 dtw=39.211 psola=6.067 total=64.631 h2d=4.310 kernel=55.102 d2h=1.780
+TIME rep=5 yin=16.898 feat=4.286 dtw=50.624 psola=5.748 total=77.556 h2d=5.774 kernel=66.468 d2h=1.581
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=16 song=02
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=16.502 feat=4.242 dtw=6.568 psola=6.255 total=33.567 h2d=5.370 kernel=22.362 d2h=2.011
+TIME rep=2 yin=17.166 feat=4.166 dtw=6.656 psola=6.022 total=34.011 h2d=5.952 kernel=22.552 d2h=1.787
+TIME rep=3 yin=16.856 feat=3.515 dtw=4.808 psola=5.596 total=30.775 h2d=5.240 kernel=20.799 d2h=1.328
+TIME rep=4 yin=16.807 feat=3.966 dtw=6.500 psola=5.683 total=32.956 h2d=5.450 kernel=22.290 d2h=1.470
+TIME rep=5 yin=16.421 feat=3.376 dtw=4.399 psola=5.403 total=29.599 h2d=4.714 kernel=20.304 d2h=1.252
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=32 song=02
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=16.067 feat=3.160 dtw=3.949 psola=5.361 total=28.536 h2d=4.260 kernel=19.646 d2h=1.240
+TIME rep=2 yin=16.103 feat=3.068 dtw=3.989 psola=5.314 total=28.475 h2d=4.243 kernel=19.646 d2h=1.372
+TIME rep=3 yin=16.359 feat=3.028 dtw=3.781 psola=5.324 total=28.492 h2d=4.153 kernel=19.675 d2h=1.368
+TIME rep=4 yin=16.656 feat=3.219 dtw=3.651 psola=5.252 total=28.778 h2d=4.414 kernel=19.850 d2h=1.253
+TIME rep=5 yin=16.354 feat=3.143 dtw=4.159 psola=5.266 total=28.922 h2d=4.265 kernel=20.063 d2h=1.349
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=64 song=02
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=60.000 lead_s=60.000 yin_frames=10336 feat_take=2584 feat_lead=2584 take=data/sizes/song_02/take_01.wav
+TIME rep=1 yin=16.654 feat=4.132 dtw=3.540 psola=6.300 total=30.626 h2d=5.682 kernel=19.272 d2h=1.788
+TIME rep=2 yin=17.622 feat=4.680 dtw=3.762 psola=6.235 total=32.300 h2d=6.322 kernel=20.091 d2h=2.092
+TIME rep=3 yin=17.113 feat=3.706 dtw=3.533 psola=5.675 total=30.028 h2d=5.456 kernel=19.752 d2h=1.326
+TIME rep=4 yin=16.744 feat=3.375 dtw=3.374 psola=5.414 total=28.907 h2d=4.863 kernel=19.495 d2h=1.297
+TIME rep=5 yin=16.936 feat=3.235 dtw=3.535 psola=5.512 total=29.219 h2d=4.513 kernel=19.968 d2h=1.417
+CHECK voiced_frames=8178 dtw_cost=9161.042969 path_len=2614 out_rms=0.183336
+RUN exp=serial machine=desktop impl=serial yin=fft song=03 threads=1
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=837.402 feat=138.562 dtw=667.457 psola=74.945 total=1718.367 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=829.222 feat=139.277 dtw=645.460 psola=71.900 total=1685.861 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=833.596 feat=140.260 dtw=657.178 psola=74.403 total=1705.437 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=838.928 feat=143.711 dtw=644.235 psola=75.337 total=1702.211 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=831.328 feat=141.025 dtw=660.243 psola=77.120 total=1709.717 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=1263.97 cents_before=15.71 cents_after=2.69
+RUN exp=omp machine=desktop impl=omp yin=fft song=03 threads=1
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=850.137 feat=135.931 dtw=725.935 psola=140.607 total=1852.612 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=837.333 feat=134.076 dtw=716.105 psola=131.484 total=1819.000 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=825.185 feat=132.744 dtw=719.684 psola=125.824 total=1803.438 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=825.768 feat=130.556 dtw=705.785 psola=131.258 total=1793.368 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=826.401 feat=132.009 dtw=720.998 psola=130.451 total=1809.859 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=desktop impl=omp yin=fft song=03 threads=2
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=457.692 feat=69.747 dtw=381.645 psola=77.401 total=986.485 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=471.343 feat=74.830 dtw=376.079 psola=81.000 total=1003.253 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=437.884 feat=69.017 dtw=381.716 psola=80.406 total=969.023 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=472.395 feat=72.478 dtw=381.067 psola=70.026 total=995.968 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=450.980 feat=67.916 dtw=375.936 psola=74.112 total=968.946 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=desktop impl=omp yin=fft song=03 threads=4
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=266.126 feat=46.472 dtw=216.723 psola=40.474 total=569.795 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=261.659 feat=42.635 dtw=212.349 psola=47.618 total=564.262 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=255.526 feat=36.126 dtw=217.952 psola=41.832 total=551.438 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=288.705 feat=36.766 dtw=211.262 psola=50.179 total=586.912 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=245.322 feat=48.831 dtw=211.374 psola=40.324 total=545.851 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=desktop impl=omp yin=fft song=03 threads=8
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=8 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=176.946 feat=28.200 dtw=133.534 psola=38.554 total=377.235 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=176.212 feat=27.975 dtw=133.858 psola=32.254 total=370.299 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=177.684 feat=28.498 dtw=134.060 psola=32.780 total=373.024 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=186.631 feat=27.774 dtw=136.730 psola=31.570 total=382.705 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=174.991 feat=27.576 dtw=134.130 psola=31.641 total=368.338 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=omp machine=desktop impl=omp yin=fft song=03 threads=16
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=16 gpu="-" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=142.144 feat=18.385 dtw=128.427 psola=27.240 total=316.197 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=145.513 feat=22.625 dtw=125.336 psola=24.599 total=318.073 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=143.544 feat=19.271 dtw=127.883 psola=25.053 total=315.752 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=143.963 feat=17.658 dtw=129.375 psola=24.791 total=315.787 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=142.195 feat=16.933 dtw=134.050 psola=24.541 total=317.720 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=naive tile=32 song=03
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=30.130 feat=11.798 dtw=180.370 psola=20.081 total=242.378 h2d=15.766 kernel=210.468 d2h=5.347
+TIME rep=2 yin=31.030 feat=12.846 dtw=167.946 psola=19.078 total=230.901 h2d=17.993 kernel=197.185 d2h=4.881
+TIME rep=3 yin=30.236 feat=11.644 dtw=163.550 psola=19.713 total=225.143 h2d=17.224 kernel=192.538 d2h=4.467
+TIME rep=4 yin=30.180 feat=11.891 dtw=157.321 psola=18.668 total=218.060 h2d=16.422 kernel=186.405 d2h=4.396
+TIME rep=5 yin=30.330 feat=12.358 dtw=165.167 psola=18.770 total=226.625 h2d=17.200 kernel=194.088 d2h=4.636
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=16 song=03
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=29.434 feat=11.461 dtw=25.015 psola=18.864 total=84.775 h2d=15.603 kernel=54.229 d2h=4.325
+TIME rep=2 yin=30.854 feat=11.599 dtw=25.090 psola=18.779 total=86.322 h2d=16.884 kernel=54.242 d2h=4.341
+TIME rep=3 yin=30.083 feat=12.422 dtw=25.299 psola=18.916 total=86.721 h2d=16.815 kernel=54.645 d2h=4.493
+TIME rep=4 yin=30.156 feat=11.498 dtw=24.973 psola=18.713 total=85.340 h2d=16.255 kernel=54.008 d2h=4.286
+TIME rep=5 yin=30.194 feat=13.046 dtw=30.668 psola=19.559 total=93.468 h2d=18.350 kernel=59.686 d2h=4.495
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=32 song=03
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=30.231 feat=11.873 dtw=17.042 psola=18.716 total=77.862 h2d=16.217 kernel=46.533 d2h=4.482
+TIME rep=2 yin=30.095 feat=11.921 dtw=16.927 psola=18.611 total=77.555 h2d=16.775 kernel=45.795 d2h=4.301
+TIME rep=3 yin=30.194 feat=12.167 dtw=17.011 psola=20.325 total=79.698 h2d=17.036 kernel=46.152 d2h=5.543
+TIME rep=4 yin=32.762 feat=13.813 dtw=20.255 psola=21.587 total=88.417 h2d=20.312 kernel=50.927 d2h=5.299
+TIME rep=5 yin=32.562 feat=12.441 dtw=17.738 psola=19.438 total=82.179 h2d=17.190 kernel=49.485 d2h=4.679
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=64 song=03
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=29.289 feat=11.712 dtw=17.704 psola=19.569 total=78.274 h2d=15.517 kernel=46.765 d2h=5.272
+TIME rep=2 yin=31.247 feat=13.181 dtw=17.740 psola=18.752 total=80.921 h2d=18.529 kernel=46.869 d2h=4.530
+TIME rep=3 yin=30.632 feat=11.808 dtw=17.670 psola=19.640 total=79.750 h2d=16.749 kernel=47.338 d2h=4.746
+TIME rep=4 yin=30.845 feat=12.584 dtw=17.508 psola=20.198 total=81.136 h2d=18.043 kernel=46.682 d2h=4.670
+TIME rep=5 yin=31.039 feat=16.567 dtw=18.844 psola=20.763 total=87.213 h2d=21.679 kernel=48.233 d2h=5.366
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=naive tile=32 song=03
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=64.178 feat=13.374 dtw=193.125 psola=19.015 total=289.692 h2d=17.274 kernel=256.819 d2h=4.588
+TIME rep=2 yin=65.126 feat=12.761 dtw=184.965 psola=18.747 total=281.599 h2d=17.695 kernel=248.564 d2h=4.445
+TIME rep=3 yin=65.052 feat=12.222 dtw=160.147 psola=21.430 total=258.851 h2d=17.961 kernel=224.022 d2h=5.490
+TIME rep=4 yin=66.329 feat=14.521 dtw=198.558 psola=18.914 total=298.323 h2d=20.266 kernel=262.583 d2h=4.366
+TIME rep=5 yin=65.235 feat=11.681 dtw=157.112 psola=18.839 total=252.866 h2d=16.642 kernel=221.030 d2h=4.384
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=16 song=03
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=63.840 feat=11.635 dtw=25.212 psola=24.885 total=125.573 h2d=16.708 kernel=88.863 d2h=6.733
+TIME rep=2 yin=66.535 feat=13.612 dtw=25.225 psola=19.045 total=124.418 h2d=19.105 kernel=89.486 d2h=4.430
+TIME rep=3 yin=65.251 feat=12.310 dtw=25.029 psola=19.546 total=122.136 h2d=16.821 kernel=89.498 d2h=4.743
+TIME rep=4 yin=70.465 feat=12.349 dtw=26.927 psola=19.688 total=129.430 h2d=17.355 kernel=95.830 d2h=4.963
+TIME rep=5 yin=68.491 feat=11.966 dtw=25.174 psola=19.375 total=125.007 h2d=17.047 kernel=92.276 d2h=4.606
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=32 song=03
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=64.261 feat=11.744 dtw=16.809 psola=19.082 total=111.897 h2d=15.422 kernel=80.960 d2h=4.613
+TIME rep=2 yin=65.354 feat=12.350 dtw=17.570 psola=19.273 total=114.546 h2d=17.388 kernel=81.622 d2h=4.547
+TIME rep=3 yin=65.893 feat=12.150 dtw=16.825 psola=18.784 total=113.652 h2d=16.998 kernel=81.265 d2h=4.648
+TIME rep=4 yin=65.447 feat=13.320 dtw=16.880 psola=18.289 total=113.936 h2d=17.839 kernel=81.062 d2h=4.385
+TIME rep=5 yin=65.348 feat=11.723 dtw=17.139 psola=18.906 total=113.115 h2d=16.669 kernel=81.249 d2h=4.333
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=64 song=03
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=240.000 lead_s=240.000 yin_frames=41344 feat_take=10336 feat_lead=10336 take=data/sizes/song_03/take_01.wav
+TIME rep=1 yin=64.278 feat=12.415 dtw=18.010 psola=19.402 total=114.106 h2d=16.340 kernel=82.097 d2h=4.465
+TIME rep=2 yin=67.528 feat=12.851 dtw=18.229 psola=20.427 total=119.035 h2d=18.051 kernel=84.134 d2h=5.732
+TIME rep=3 yin=67.983 feat=12.419 dtw=18.150 psola=20.296 total=118.848 h2d=18.927 kernel=83.832 d2h=4.953
+TIME rep=4 yin=65.269 feat=11.660 dtw=17.780 psola=18.369 total=113.078 h2d=16.219 kernel=81.892 d2h=4.327
+TIME rep=5 yin=65.589 feat=12.761 dtw=17.579 psola=19.618 total=115.547 h2d=18.310 kernel=81.848 d2h=4.494
+CHECK voiced_frames=32438 dtw_cost=41276.910156 path_len=10874 out_rms=0.181673
+RUN exp=serial machine=desktop impl=serial yin=fft song=04 threads=1
+INFO impl=serial yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=1657.987 feat=265.693 dtw=2778.488 psola=158.395 total=4860.564 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=1701.521 feat=280.832 dtw=2632.709 psola=159.699 total=4774.761 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=1706.395 feat=266.281 dtw=2587.489 psola=166.422 total=4726.586 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=1660.484 feat=265.904 dtw=2583.444 psola=182.279 total=4692.112 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=1692.782 feat=269.976 dtw=2597.546 psola=177.332 total=4737.636 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46013.253906 path_len=21240 out_rms=0.182264
+ACCURACY rpa50=1.0000 voicing_recall=1.0000 voicing_false_alarm=0.0000 align_err_ms=20.87 cents_before=15.82 cents_after=3.45
+RUN exp=omp machine=desktop impl=omp yin=fft song=04 threads=1
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=1 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=1688.436 feat=283.677 dtw=3340.801 psola=299.328 total=5612.243 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=1668.940 feat=268.036 dtw=3103.209 psola=301.421 total=5341.607 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=1648.525 feat=262.074 dtw=3187.890 psola=306.942 total=5405.431 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=1636.775 feat=260.908 dtw=3096.927 psola=320.497 total=5315.108 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=1636.493 feat=264.062 dtw=3099.031 psola=301.314 total=5300.900 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46013.253906 path_len=21240 out_rms=0.182264
+RUN exp=omp machine=desktop impl=omp yin=fft song=04 threads=2
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=2 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=956.659 feat=138.546 dtw=1651.742 psola=175.452 total=2922.399 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=868.724 feat=151.705 dtw=1602.779 psola=177.190 total=2800.398 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=910.559 feat=138.165 dtw=1600.409 psola=185.493 total=2834.627 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=953.619 feat=138.250 dtw=1722.564 psola=181.179 total=2995.613 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=940.140 feat=139.254 dtw=1718.366 psola=195.491 total=2993.252 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46013.253906 path_len=21240 out_rms=0.182264
+RUN exp=omp machine=desktop impl=omp yin=fft song=04 threads=4
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=4 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=531.585 feat=72.063 dtw=914.288 psola=112.305 total=1630.241 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=529.187 feat=75.484 dtw=880.382 psola=105.295 total=1590.349 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=557.154 feat=70.203 dtw=896.104 psola=105.896 total=1629.357 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=542.257 feat=76.094 dtw=878.083 psola=107.902 total=1604.337 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=519.569 feat=76.350 dtw=925.765 psola=109.956 total=1631.641 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46013.253906 path_len=21240 out_rms=0.182264
+RUN exp=omp machine=desktop impl=omp yin=fft song=04 threads=8
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=8 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=420.456 feat=52.438 dtw=622.490 psola=80.557 total=1175.942 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=358.127 feat=50.162 dtw=552.489 psola=68.478 total=1029.256 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=357.549 feat=58.028 dtw=552.209 psola=75.016 total=1042.802 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=362.112 feat=59.637 dtw=532.813 psola=78.196 total=1032.758 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=358.546 feat=60.119 dtw=530.551 psola=73.537 total=1022.754 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46013.253906 path_len=21240 out_rms=0.182264
+RUN exp=omp machine=desktop impl=omp yin=fft song=04 threads=16
+INFO impl=omp yin=fft dtw=- tile=32 cpu_tile=64 threads=16 gpu="-" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=327.389 feat=53.665 dtw=515.694 psola=92.432 total=989.179 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=2 yin=329.258 feat=47.044 dtw=490.424 psola=59.968 total=926.695 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=3 yin=319.360 feat=52.488 dtw=550.572 psola=71.230 total=993.650 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=4 yin=360.699 feat=49.690 dtw=582.607 psola=62.559 total=1055.556 h2d=0.000 kernel=0.000 d2h=0.000
+TIME rep=5 yin=296.010 feat=47.895 dtw=524.831 psola=72.959 total=941.696 h2d=0.000 kernel=0.000 d2h=0.000
+CHECK voiced_frames=66598 dtw_cost=46013.253906 path_len=21240 out_rms=0.182264
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=naive tile=32 song=04
+INFO impl=cuda yin=fft dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=56.207 feat=23.146 dtw=528.681 psola=46.348 total=654.382 h2d=32.010 kernel=584.008 d2h=8.356
+TIME rep=2 yin=57.195 feat=22.811 dtw=527.973 psola=46.129 total=654.109 h2d=32.793 kernel=582.942 d2h=8.707
+TIME rep=3 yin=56.994 feat=22.878 dtw=547.707 psola=46.645 total=674.224 h2d=33.072 kernel=602.275 d2h=9.005
+TIME rep=4 yin=57.678 feat=22.645 dtw=522.479 psola=45.266 total=648.067 h2d=32.468 kernel=578.058 d2h=8.628
+TIME rep=5 yin=56.994 feat=23.199 dtw=522.618 psola=46.242 total=649.053 h2d=33.152 kernel=577.787 d2h=8.762
+CHECK voiced_frames=66598 dtw_cost=46013.277344 path_len=21240 out_rms=0.182264
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=16 song=04
+INFO impl=cuda yin=fft dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=55.223 feat=23.429 dtw=77.541 psola=46.087 total=202.280 h2d=31.406 kernel=132.975 d2h=8.582
+TIME rep=2 yin=57.051 feat=23.274 dtw=77.840 psola=45.429 total=203.593 h2d=32.907 kernel=133.106 d2h=8.536
+TIME rep=3 yin=57.140 feat=24.652 dtw=80.052 psola=48.108 total=209.952 h2d=35.033 kernel=134.916 d2h=9.355
+TIME rep=4 yin=57.582 feat=24.212 dtw=77.667 psola=50.609 total=210.071 h2d=35.008 kernel=132.973 d2h=11.892
+TIME rep=5 yin=59.694 feat=23.546 dtw=77.650 psola=48.713 total=209.603 h2d=36.340 kernel=132.639 d2h=10.598
+CHECK voiced_frames=66598 dtw_cost=46013.277344 path_len=21240 out_rms=0.182264
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=32 song=04
+INFO impl=cuda yin=fft dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=55.288 feat=22.748 dtw=52.238 psola=45.775 total=176.050 h2d=30.642 kernel=107.346 d2h=8.692
+TIME rep=2 yin=57.033 feat=22.870 dtw=50.015 psola=45.563 total=175.481 h2d=32.858 kernel=104.924 d2h=8.472
+TIME rep=3 yin=57.600 feat=23.343 dtw=50.456 psola=45.388 total=176.786 h2d=33.772 kernel=105.440 d2h=8.659
+TIME rep=4 yin=57.309 feat=24.203 dtw=50.315 psola=48.368 total=180.195 h2d=35.928 kernel=105.489 d2h=9.642
+TIME rep=5 yin=57.858 feat=24.215 dtw=50.599 psola=47.517 total=180.190 h2d=35.207 kernel=105.858 d2h=9.015
+CHECK voiced_frames=66598 dtw_cost=46013.277344 path_len=21240 out_rms=0.182264
+RUN exp=gpu machine=desktop impl=cuda yin=fft dtw=tiled tile=64 song=04
+INFO impl=cuda yin=fft dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=58.337 feat=26.116 dtw=51.809 psola=47.242 total=183.504 h2d=36.264 kernel=108.289 d2h=8.758
+TIME rep=2 yin=57.421 feat=23.355 dtw=50.697 psola=46.114 total=177.588 h2d=33.588 kernel=105.651 d2h=8.980
+TIME rep=3 yin=57.088 feat=24.472 dtw=50.903 psola=46.474 total=178.937 h2d=34.221 kernel=105.825 d2h=9.188
+TIME rep=4 yin=61.857 feat=23.231 dtw=53.857 psola=52.113 total=191.058 h2d=36.717 kernel=113.024 d2h=9.757
+TIME rep=5 yin=57.577 feat=24.365 dtw=50.819 psola=50.200 total=182.962 h2d=36.131 kernel=105.836 d2h=10.600
+CHECK voiced_frames=66598 dtw_cost=46013.277344 path_len=21240 out_rms=0.182264
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=naive tile=32 song=04
+INFO impl=cuda yin=direct dtw=naive tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=128.848 feat=23.989 dtw=523.797 psola=46.457 total=723.091 h2d=33.697 kernel=650.793 d2h=9.305
+TIME rep=2 yin=130.519 feat=23.105 dtw=525.758 psola=45.925 total=725.307 h2d=34.086 kernel=652.957 d2h=8.996
+TIME rep=3 yin=128.952 feat=22.816 dtw=528.043 psola=45.376 total=725.187 h2d=32.547 kernel=655.042 d2h=8.526
+TIME rep=4 yin=129.028 feat=22.899 dtw=515.259 psola=45.862 total=713.049 h2d=32.973 kernel=642.055 d2h=8.862
+TIME rep=5 yin=129.081 feat=24.299 dtw=538.783 psola=51.840 total=744.003 h2d=35.962 kernel=665.947 d2h=10.810
+CHECK voiced_frames=66598 dtw_cost=46013.277344 path_len=21240 out_rms=0.182264
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=16 song=04
+INFO impl=cuda yin=direct dtw=tiled tile=16 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=127.710 feat=24.927 dtw=77.482 psola=46.234 total=276.352 h2d=33.859 kernel=204.522 d2h=8.696
+TIME rep=2 yin=129.154 feat=22.892 dtw=77.508 psola=45.214 total=274.769 h2d=32.793 kernel=204.396 d2h=8.388
+TIME rep=3 yin=129.005 feat=23.029 dtw=77.408 psola=46.631 total=276.074 h2d=33.136 kernel=204.341 d2h=9.201
+TIME rep=4 yin=129.554 feat=26.336 dtw=77.679 psola=47.834 total=281.403 h2d=38.465 kernel=204.204 d2h=8.913
+TIME rep=5 yin=130.050 feat=23.337 dtw=77.492 psola=46.780 total=277.658 h2d=34.426 kernel=204.618 d2h=8.420
+CHECK voiced_frames=66598 dtw_cost=46013.277344 path_len=21240 out_rms=0.182264
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=32 song=04
+INFO impl=cuda yin=direct dtw=tiled tile=32 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=127.047 feat=23.047 dtw=50.167 psola=46.631 total=246.892 h2d=31.041 kernel=177.314 d2h=8.619
+TIME rep=2 yin=128.906 feat=23.203 dtw=50.106 psola=46.418 total=248.633 h2d=32.718 kernel=177.026 d2h=8.606
+TIME rep=3 yin=129.013 feat=23.527 dtw=50.046 psola=48.584 total=251.171 h2d=35.732 kernel=176.767 d2h=9.844
+TIME rep=4 yin=128.887 feat=25.913 dtw=50.078 psola=46.278 total=251.155 h2d=34.756 kernel=177.601 d2h=8.929
+TIME rep=5 yin=128.870 feat=23.571 dtw=50.638 psola=46.859 total=249.938 h2d=33.148 kernel=177.803 d2h=9.111
+CHECK voiced_frames=66598 dtw_cost=46013.277344 path_len=21240 out_rms=0.182264
+RUN exp=gpu machine=desktop impl=cuda yin=direct dtw=tiled tile=64 song=04
+INFO impl=cuda yin=direct dtw=tiled tile=64 cpu_tile=64 threads=1 gpu="NVIDIA GeForce RTX 3060" take_s=480.000 lead_s=480.000 yin_frames=82688 feat_take=20672 feat_lead=20672 take=data/sizes/song_04/take_01.wav
+TIME rep=1 yin=127.205 feat=22.822 dtw=50.722 psola=47.013 total=247.762 h2d=31.379 kernel=177.736 d2h=8.362
+TIME rep=2 yin=128.940 feat=23.189 dtw=50.568 psola=45.187 total=247.884 h2d=33.161 kernel=177.291 d2h=8.459
+TIME rep=3 yin=129.171 feat=22.653 dtw=51.093 psola=46.105 total=249.021 h2d=32.714 kernel=178.209 d2h=8.491
+TIME rep=4 yin=129.297 feat=24.049 dtw=50.814 psola=49.837 total=253.997 h2d=34.307 kernel=177.729 d2h=11.658
+TIME rep=5 yin=129.382 feat=24.234 dtw=53.546 psola=47.077 total=254.239 h2d=33.945 kernel=181.394 d2h=8.824
+CHECK voiced_frames=66598 dtw_cost=46013.277344 path_len=21240 out_rms=0.182264
+LOCAL DONE

@@ -1,0 +1,14 @@
+*.wav
+*.mp3
+*.mp4
+*.flac
+*.npy
+*.npz
+*.pth
+*.pt
+*.onnx
+*.pkl
+*.exe
+*.zip
+__pycache__/
+env/
